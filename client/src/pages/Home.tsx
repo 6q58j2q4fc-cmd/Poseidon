@@ -64,10 +64,10 @@ export default function Home() {
                 <span className="text-xs font-semibold text-accent">PROPRIETARY TECHNOLOGY</span>
               </div>
               <h1 className="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                Sea Forge™: Revolutionary Defense Innovation
+                Sea Forge™: Revolutionary AI 3D Printing Technology
               </h1>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Advanced manufacturing and AI systems engineered for sea, land, and aerospace platforms. Poseidon Defense Industries delivers cutting-edge solutions that redefine defense logistics and operational capability.
+                Advanced AI-driven 3D printing and manufacturing systems engineered for sea, land, and aerospace platforms. Poseidon Defense Industries delivers cutting-edge solutions that redefine defense logistics and operational capability.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="bg-primary hover:bg-primary/90">
@@ -149,10 +149,10 @@ export default function Home() {
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              World-Class Team & Intellectual Property
+              Sea Forge™: Revolutionary AI 3D Printing Technology
             </h2>
             <p className="text-lg text-muted-foreground">
-              Led by certified design thinking experts and alumni from MIT and Harvard, our team brings decades of defense innovation and advanced manufacturing expertise.
+              Led by certified design thinking experts and alumni from MIT and Harvard, our team brings decades of defense innovation in AI-driven 3D printing and advanced manufacturing systems.
             </p>
           </div>
 
@@ -338,10 +338,10 @@ export default function Home() {
 
         <div className="container relative z-10 text-center max-w-3xl mx-auto">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
-            Strategic Defense Innovation Partnership
+            Sea Forge™: Revolutionary AI 3D Printing Technology
           </h2>
           <p className="text-lg text-white/90 mb-8">
-            Poseidon Defense Industries seeks partnerships with government agencies and defense contractors to advance next-generation defense capabilities through Sea Forge™ technology and integrated solutions.
+            Poseidon Defense Industries seeks partnerships with government agencies and defense contractors to advance next-generation defense capabilities through Sea Forge™ Revolutionary AI 3D Printing Technology and integrated solutions.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -358,7 +358,7 @@ export default function Home() {
               Email: partnerships@poseidondefense.com | Phone: 1-800-555-0199
             </p>
             <p className="text-xs text-white/50 mt-4">
-              Sea Forge™ Technology - Patent Pending | Copyright © Poseidon Defense Industries 2025 All Rights Reserved
+              Sea Forge™ Revolutionary AI 3D Printing Technology - Patent Pending | Copyright © Poseidon Defense Industries 2025 All Rights Reserved
             </p>
           </div>
         </div>
