@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Anchor, Zap, Shield, TrendingUp, Waves, Cpu } from "lucide-react";
+import { Shield, Zap, Globe, Users, Cpu, Lightbulb } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
  * Design Philosophy: Technical Precision + Naval Heritage
- * - Deep navy blues with cyan accents for technology
- * - Asymmetric layouts with diagonal dividers
- * - Wave patterns and maritime motifs throughout
- * - Data-driven storytelling with animated charts
+ * Strategic positioning for defense/military buyers
+ * - Emphasize broad capabilities across sea, land, aerospace
+ * - Highlight MIT/Harvard alumni expertise
+ * - Signal advanced IP without revealing trade secrets
+ * - Focus on government and B2B partnerships
  */
 
 export default function Home() {
@@ -23,28 +24,33 @@ export default function Home() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex items-center justify-between h-16">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Anchor className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/sea-forge-logo.jpg"
+              alt="Sea Forge"
+              className="w-8 h-8 rounded"
+            />
+            <div>
+              <div className="text-xs font-semibold text-muted-foreground">POSEIDON</div>
+              <span className="font-display font-bold text-lg">Defense Industries</span>
             </div>
-            <span className="font-display font-bold text-lg">AnchorPrint™</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
-            <a href="#problem" className="text-sm hover:text-primary transition-colors">
-              The Challenge
+            <a href="#capabilities" className="text-sm hover:text-primary transition-colors">
+              Capabilities
             </a>
-            <a href="#solution" className="text-sm hover:text-primary transition-colors">
-              Our Solution
+            <a href="#expertise" className="text-sm hover:text-primary transition-colors">
+              Expertise
             </a>
-            <a href="#impact" className="text-sm hover:text-primary transition-colors">
-              Impact
+            <a href="#innovation" className="text-sm hover:text-primary transition-colors">
+              Innovation
             </a>
             <a href="#contact" className="text-sm hover:text-primary transition-colors">
               Contact
             </a>
           </div>
           <Button size="sm" className="bg-primary hover:bg-primary/90">
-            Learn More
+            Inquire Now
           </Button>
         </div>
       </nav>
@@ -55,27 +61,27 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className={`transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
               <div className="inline-block mb-4 px-3 py-1 rounded-full bg-accent/10 border border-accent/30">
-                <span className="text-xs font-semibold text-accent">PATENT PENDING</span>
+                <span className="text-xs font-semibold text-accent">PROPRIETARY TECHNOLOGY</span>
               </div>
               <h1 className="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                Stable Additive Manufacturing at Sea
+                Sea Forge™: Revolutionary Defense Innovation
               </h1>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Revolutionizing naval logistics with AnchorPrint™—the first wire-fed 3D printing system engineered for turbulent ocean environments.
+                Advanced manufacturing and AI systems engineered for sea, land, and aerospace platforms. Poseidon Defense Industries delivers cutting-edge solutions that redefine defense logistics and operational capability.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="bg-primary hover:bg-primary/90">
-                  Discover the Technology
+                  Explore Our Technology
                 </Button>
                 <Button size="lg" variant="outline">
-                  Watch Demo
+                  Partnership Opportunities
                 </Button>
               </div>
             </div>
             <div className={`relative h-96 md:h-full rounded-lg overflow-hidden transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
               <img
                 src="/images/hero-naval-vessel.jpg"
-                alt="Modern Naval Destroyer"
+                alt="Naval Defense Platform"
                 className="w-full h-full object-cover rounded-lg shadow-2xl"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent rounded-lg" />
@@ -96,34 +102,34 @@ export default function Home() {
         </svg>
       </section>
 
-      {/* Problem Section */}
-      <section id="problem" className="py-20 md:py-32 bg-muted/30">
+      {/* Core Capabilities Section */}
+      <section id="capabilities" className="py-20 md:py-32 bg-muted/30">
         <div className="container">
           <div className="max-w-3xl mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              The Challenge: Turbulent Seas and Logistics Delays
+              Integrated Defense Systems
             </h2>
             <p className="text-lg text-muted-foreground">
-              Navy vessels face $1.8 billion in annual maintenance costs, with critical part delays risking mission success. Traditional additive manufacturing requires powder and argon—unsafe at sea.
+              Poseidon Defense Industries specializes in advanced manufacturing, AI-driven systems, and integrated solutions across maritime, terrestrial, and aerospace domains.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: TrendingUp,
-                title: "90-Day Lead Times",
-                description: "Traditional manufacturing delays compromise operational readiness",
+                icon: Globe,
+                title: "Sea & Maritime Systems",
+                description: "Advanced manufacturing and logistics solutions for naval platforms and maritime operations",
               },
               {
                 icon: Shield,
-                title: "Safety Hazards",
-                description: "Powder explosion risks and pressurized gas hazards in confined naval spaces",
+                title: "Land-Based Systems",
+                description: "Integrated defense systems for ground operations and tactical deployment",
               },
               {
-                icon: Waves,
-                title: "Ocean Instability",
-                description: "Wave motion and ship movement make precision manufacturing impossible",
+                icon: Zap,
+                title: "Aerospace Platforms",
+                description: "Next-generation manufacturing for aerial and space-based defense applications",
               },
             ].map((item, i) => (
               <Card key={i} className="p-8 border-border hover:shadow-lg transition-shadow">
@@ -136,17 +142,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Solution Section */}
-      <section id="solution" className="py-20 md:py-32 bg-background relative overflow-hidden">
+      {/* Expertise Section */}
+      <section id="expertise" className="py-20 md:py-32 bg-background relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -z-10" />
 
         <div className="container">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
-              AnchorPrint™ Solution
+              World-Class Team & Intellectual Property
             </h2>
             <p className="text-lg text-muted-foreground">
-              Wire-fed, open-air system with AI prediction and hybrid damping for &lt;15 μm stability
+              Led by certified design thinking experts and alumni from MIT and Harvard, our team brings decades of defense innovation and advanced manufacturing expertise.
             </p>
           </div>
 
@@ -155,41 +161,41 @@ export default function Home() {
               <div className="flex gap-4">
                 <div className="flex-shrink-0">
                   <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-accent/20">
+                    <Users className="w-6 h-6 text-accent" />
+                  </div>
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-xl mb-2">Elite Leadership</h3>
+                  <p className="text-muted-foreground">
+                    MIT and Harvard alumni with proven track records in defense technology and advanced manufacturing systems
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex-shrink-0">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-accent/20">
+                    <Lightbulb className="w-6 h-6 text-accent" />
+                  </div>
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-xl mb-2">Design Thinking Methodology</h3>
+                  <p className="text-muted-foreground">
+                    Certified design thinking experts applying human-centered innovation to complex defense challenges
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex-shrink-0">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-accent/20">
                     <Cpu className="w-6 h-6 text-accent" />
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-xl mb-2">AI Prediction Module</h3>
+                  <h3 className="font-display font-bold text-xl mb-2">Proprietary IP Portfolio</h3>
                   <p className="text-muted-foreground">
-                    Buoy and satellite data feed AI for 15-second wave motion prediction, enabling real-time compensation
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-accent/20">
-                    <Zap className="w-6 h-6 text-accent" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-xl mb-2">Hybrid Damping System</h3>
-                  <p className="text-muted-foreground">
-                    Active shock absorbers and triaxial actuators counteract pitch, roll, and yaw for perfect leveling
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-accent/20">
-                    <Shield className="w-6 h-6 text-accent" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-xl mb-2">No Powder, No Gas</h3>
-                  <p className="text-muted-foreground">
-                    Wire-fed design eliminates explosion and pressurization hazards—operational safety guaranteed
+                    Comprehensive intellectual property covering advanced manufacturing, AI systems, and integrated defense solutions
                   </p>
                 </div>
               </div>
@@ -197,8 +203,8 @@ export default function Home() {
 
             <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl">
               <img
-                src="/images/anchorprint-system-hero.jpg"
-                alt="AnchorPrint System"
+                src="/images/technology-circuit-pattern.jpg"
+                alt="Advanced Technology"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -206,85 +212,113 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Key Metrics Section */}
-      <section className="py-20 md:py-32 bg-gradient-to-br from-primary/5 to-accent/5 relative overflow-hidden">
+      {/* Innovation Areas Section */}
+      <section id="innovation" className="py-20 md:py-32 bg-gradient-to-br from-primary/5 to-accent/5 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <img
-            src="/images/technology-circuit-pattern.jpg"
-            alt="Tech pattern"
+            src="/images/wave-pattern-abstract.jpg"
+            alt="Innovation pattern"
             className="w-full h-full object-cover"
           />
         </div>
 
         <div className="container relative z-10">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-center mb-16">
-            Transformative Impact
+            Strategic Innovation Areas
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                metric: "95%",
-                label: "Lead Time Reduction",
-                detail: "From 90 days to 4.5 days",
+                title: "Advanced Manufacturing",
+                details: [
+                  "Additive and subtractive systems",
+                  "Precision engineering for defense applications",
+                  "Logistics optimization",
+                ],
               },
               {
-                metric: "514%",
-                label: "ROI in 3 Years",
-                detail: "Cumulative savings exceed $140M",
+                title: "AI & Autonomous Systems",
+                details: [
+                  "Predictive analytics and modeling",
+                  "Real-time system optimization",
+                  "Decision support systems",
+                ],
               },
               {
-                metric: "<15 μm",
-                label: "Stability",
-                detail: "Precision printing in turbulent seas",
+                title: "Integrated Defense Solutions",
+                details: [
+                  "Multi-platform system integration",
+                  "Operational readiness enhancement",
+                  "Supply chain innovation",
+                ],
+              },
+              {
+                title: "Research & Development",
+                details: [
+                  "Next-generation manufacturing technologies",
+                  "Advanced materials and composites",
+                  "System architecture innovation",
+                ],
               },
             ].map((item, i) => (
               <Card key={i} className="p-8 border-border bg-background/50 backdrop-blur">
-                <div className="text-4xl md:text-5xl font-display font-bold text-accent mb-2">
-                  {item.metric}
-                </div>
-                <h3 className="font-display font-bold text-lg mb-2">{item.label}</h3>
-                <p className="text-muted-foreground text-sm">{item.detail}</p>
+                <h3 className="font-display font-bold text-xl mb-4">{item.title}</h3>
+                <ul className="space-y-2">
+                  {item.details.map((detail, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
+                      <span className="text-muted-foreground">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Impact Section */}
-      <section id="impact" className="py-20 md:py-32 bg-background">
+      {/* Value Proposition Section */}
+      <section className="py-20 md:py-32 bg-background">
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="font-display text-4xl md:text-5xl font-bold mb-8">
-                Financial Impact & Future Vision
+                Why Poseidon Defense Industries
               </h2>
 
               <div className="space-y-6 mb-8">
                 <div>
-                  <h3 className="font-display font-bold text-xl mb-2">Immediate Benefits</h3>
+                  <h3 className="font-display font-bold text-xl mb-2">Proven Expertise</h3>
                   <p className="text-muted-foreground">
-                    Reduce maintenance costs, accelerate part availability, eliminate supply chain delays, and improve mission readiness across the fleet.
+                    Decades of combined experience in defense innovation, advanced manufacturing, and systems integration across military domains.
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="font-display font-bold text-xl mb-2">Long-Term Vision</h3>
+                  <h3 className="font-display font-bold text-xl mb-2">Strategic IP</h3>
                   <p className="text-muted-foreground">
-                    Expand from surface fleet to submarines, autonomous vessels, and aerospace applications—unlocking billions in savings across defense platforms.
+                    Proprietary technologies and methodologies that provide competitive advantage in defense applications and operational readiness.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-display font-bold text-xl mb-2">Partnership Focus</h3>
+                  <p className="text-muted-foreground">
+                    Committed to collaborative solutions with government agencies and defense contractors to advance national security capabilities.
                   </p>
                 </div>
               </div>
 
               <Button size="lg" className="bg-primary hover:bg-primary/90">
-                Explore Partnership Opportunities
+                Explore Partnership Options
               </Button>
             </div>
 
             <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl">
               <img
                 src="/images/roi-visualization-bg.jpg"
-                alt="ROI Growth"
+                alt="Strategic Value"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -304,27 +338,27 @@ export default function Home() {
 
         <div className="container relative z-10 text-center max-w-3xl mx-auto">
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
-            Partner with Poseidon Defense Industries
+            Strategic Defense Innovation Partnership
           </h2>
           <p className="text-lg text-white/90 mb-8">
-            Contact us for CRADA/OTA opportunities and explore how AnchorPrint™ can revolutionize your fleet's logistics.
+            Poseidon Defense Industries seeks partnerships with government agencies and defense contractors to advance next-generation defense capabilities through Sea Forge™ technology and integrated solutions.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-              Contact Sales
+              Government Inquiries
             </Button>
             <Button size="lg" className="bg-white text-secondary hover:bg-white/90">
-              Request Demo
+              B2B Partnership
             </Button>
           </div>
 
           <div className="mt-12 pt-12 border-t border-white/20">
             <p className="text-sm text-white/70">
-              Email: dakotarea@anchorprint.com | Phone: 1-800-555-0199
+              Email: partnerships@poseidondefense.com | Phone: 1-800-555-0199
             </p>
             <p className="text-xs text-white/50 mt-4">
-              Patent Pending - Copyright © Poseidon Defense Industries 2025 All Rights Reserved
+              Sea Forge™ Technology - Patent Pending | Copyright © Poseidon Defense Industries 2025 All Rights Reserved
             </p>
           </div>
         </div>
