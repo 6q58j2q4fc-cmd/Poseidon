@@ -1,148 +1,105 @@
 import Layout from "@/components/Layout";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Tag } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { Link } from "wouter";
 
 const pressReleases = [
   {
-    date: "January 2, 2025",
-    category: "Technology",
-    title: "Poseidon Defense Industries Announces Sea Forge™ Technology Breakthrough",
-    excerpt: "Revolutionary AI-driven 3D printing system achieves unprecedented stability in maritime environments, enabling on-demand manufacturing aboard naval vessels in turbulent sea conditions.",
-    featured: true
+    date: "January 2025",
+    category: "Company",
+    title: "Poseidon Defense Industries Launches Operations",
+    excerpt: "Poseidon Defense Industries announces the official launch of operations, bringing advanced AI and manufacturing technology to the defense industry."
   },
   {
-    date: "December 15, 2024",
-    category: "Partnership",
-    title: "Strategic Partnership Expansion for Aerospace Applications",
-    excerpt: "New collaboration extends Sea Forge™ capabilities to aerial and space-based defense platforms, marking significant expansion into aerospace manufacturing sector."
-  },
-  {
-    date: "November 28, 2024",
+    date: "January 2025",
     category: "Intellectual Property",
-    title: "Patent Filing Advances Proprietary Manufacturing Technology",
-    excerpt: "Comprehensive intellectual property protection secured for core Sea Forge™ innovations, including AI prediction algorithms and hybrid damping systems."
-  },
-  {
-    date: "November 10, 2024",
-    category: "Corporate",
-    title: "Poseidon Defense Industries Expands Leadership Team",
-    excerpt: "Company welcomes new executives with extensive defense industry experience to drive strategic growth and technology development initiatives."
-  },
-  {
-    date: "October 22, 2024",
-    category: "Technology",
-    title: "Sea Forge™ System Achieves Key Performance Milestone",
-    excerpt: "Testing demonstrates consistent sub-15 micrometer precision stability across varied sea state conditions, exceeding initial performance targets."
-  },
-  {
-    date: "October 5, 2024",
-    category: "Industry",
-    title: "Company Participates in Defense Manufacturing Summit",
-    excerpt: "Poseidon Defense Industries presents Sea Forge™ technology capabilities at premier industry conference, generating significant interest from defense contractors."
+    title: "Sea Forge™ Technology Patent Application Filed",
+    excerpt: "Comprehensive patent application filed covering proprietary technologies for defense applications across maritime, land, and aerospace domains."
   }
 ];
 
 export default function Newsroom() {
-  const featuredNews = pressReleases.find(n => n.featured);
-  const otherNews = pressReleases.filter(n => !n.featured);
-
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-secondary text-secondary-foreground py-20 md:py-32">
-        <div className="container">
-          <h1 className="font-display text-5xl md:text-6xl font-bold mb-6">Newsroom</h1>
-          <p className="text-xl text-secondary-foreground/90 max-w-3xl">
-            Stay informed on the latest developments, announcements, and achievements from Poseidon Defense Industries.
-          </p>
+      <section className="relative py-24 bg-[#0d1e36] overflow-hidden">
+        <div className="container relative z-10">
+          <div className="max-w-3xl">
+            <p className="text-[#c9a227] font-semibold tracking-wider uppercase text-sm mb-4">Newsroom</p>
+            <h1 className="font-display text-5xl md:text-6xl font-bold text-white mb-6">
+              News & Updates
+            </h1>
+            <p className="text-xl text-white/70 leading-relaxed">
+              Stay informed about the latest developments from Poseidon Defense Industries.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Featured Story */}
-      {featuredNews && (
-        <section className="section-padding bg-background">
-          <div className="container">
-            <h2 className="font-display text-2xl font-bold mb-8">Featured Story</h2>
-            <Card className="p-8 md:p-12 card-enterprise bg-muted/30">
-              <div className="flex items-center gap-4 mb-4">
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <Calendar className="w-3 h-3" />
-                  {featuredNews.date}
-                </span>
-                <span className="inline-flex items-center gap-1 px-2 py-1 bg-accent/10 text-accent text-xs font-semibold rounded">
-                  <Tag className="w-3 h-3" />
-                  {featuredNews.category}
-                </span>
-              </div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold mb-4">{featuredNews.title}</h3>
-              <p className="text-lg text-muted-foreground mb-6 max-w-3xl">{featuredNews.excerpt}</p>
-              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                Read Full Release
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Card>
-          </div>
-        </section>
-      )}
-
       {/* Press Releases */}
-      <section className="section-padding bg-muted/30">
+      <section className="py-24 bg-white">
         <div className="container">
-          <h2 className="font-display text-2xl font-bold mb-8">Press Releases</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {otherNews.map((news, i) => (
-              <Card key={i} className="p-6 card-enterprise group">
-                <div className="flex items-center gap-4 mb-4">
-                  <span className="text-xs text-muted-foreground">{news.date}</span>
-                  <span className="px-2 py-1 bg-accent/10 text-accent text-xs font-semibold rounded">
-                    {news.category}
-                  </span>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display text-3xl font-bold text-[#0a1628] mb-12">Press Releases</h2>
+            
+            <div className="space-y-8">
+              {pressReleases.map((release, index) => (
+                <div key={index} className="bg-[#f8f9fa] p-8 border-l-4 border-[#c9a227]">
+                  <div className="flex items-center gap-4 mb-3">
+                    <span className="inline-flex items-center gap-2 text-[#c9a227] text-sm">
+                      <Calendar className="w-4 h-4" />
+                      {release.date}
+                    </span>
+                    <span className="px-3 py-1 bg-[#0d1e36] text-white text-xs font-semibold uppercase tracking-wider">
+                      {release.category}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[#0a1628] mb-3">{release.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{release.excerpt}</p>
                 </div>
-                <h3 className="font-display font-bold text-lg mb-3 group-hover:text-accent transition-colors">
-                  {news.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mb-4">{news.excerpt}</p>
-                <a href="#" className="text-accent text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
-                  Read More <ArrowRight className="w-3 h-3" />
-                </a>
-              </Card>
-            ))}
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <p className="text-gray-500 text-sm">More news coming soon as we continue to grow.</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Media Contact */}
-      <section className="section-padding bg-background">
-        <div className="container max-w-3xl mx-auto text-center">
-          <h2 className="font-display text-3xl font-bold mb-6">Media Contact</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            For press inquiries, interview requests, or additional information about Poseidon Defense Industries, please contact our communications team.
-          </p>
-          <div className="bg-muted/30 border border-border p-8 rounded-sm">
-            <p className="font-semibold mb-2">Media Relations</p>
-            <p className="text-muted-foreground mb-4">Poseidon Defense Industries LLC</p>
-            <p className="mb-2">
-              <a href="mailto:media@PosDef.com" className="text-accent hover:underline">media@PosDef.com</a>
+      <section className="py-24 bg-[#f8f9fa]">
+        <div className="container">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="font-display text-3xl font-bold text-[#0a1628] mb-6">Media Contact</h2>
+            <p className="text-gray-600 mb-8">
+              For media inquiries, please contact our communications team.
             </p>
-            <p>
-              <a href="tel:+18573860878" className="text-accent hover:underline">+1-857-386-0878</a>
-            </p>
+            <div className="bg-white p-8 border-t-4 border-[#c9a227]">
+              <p className="font-display font-bold text-[#0a1628] mb-4">Media Relations</p>
+              <p className="text-gray-600 mb-2">
+                Email: <a href="mailto:support@PosDef.com" className="text-[#c9a227] hover:underline">support@PosDef.com</a>
+              </p>
+              <p className="text-gray-600">
+                Phone: <a href="tel:+18573860878" className="text-[#c9a227] hover:underline">+1-857-386-0878</a>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-secondary text-secondary-foreground">
+      <section className="py-20 bg-[#0d1e36]">
         <div className="container text-center">
-          <h2 className="font-display text-3xl font-bold mb-4">Stay Connected</h2>
-          <p className="text-secondary-foreground/80 mb-8 max-w-xl mx-auto">
-            Subscribe to receive the latest news and updates from Poseidon Defense Industries.
+          <h2 className="font-display text-3xl font-bold text-white mb-6">
+            Stay Connected
+          </h2>
+          <p className="text-white/70 text-lg mb-8 max-w-2xl mx-auto">
+            Contact us to learn more about Poseidon Defense Industries and Sea Forge™ technology.
           </p>
           <Link href="/contact">
             <a>
-              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button size="lg" className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-10">
                 Contact Us
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>

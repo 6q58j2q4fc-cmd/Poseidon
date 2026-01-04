@@ -1,283 +1,207 @@
 import Layout from "@/components/Layout";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Anchor, Plane, Shield, CheckCircle2, Zap, Cpu, Settings } from "lucide-react";
 import { Link } from "wouter";
-
-const products = [
-  {
-    icon: Anchor,
-    name: "Sea Forge™ Maritime",
-    tagline: "Revolutionary AI 3D Printing for Naval Platforms",
-    description: "The flagship Sea Forge™ system designed specifically for naval vessel integration. Enables stable, precision additive manufacturing in turbulent maritime environments through proprietary AI prediction and hybrid damping technology.",
-    features: [
-      "Sub-15 micrometer precision stability at sea",
-      "AI-driven wave motion prediction and compensation",
-      "Wire-fed additive manufacturing (no powder hazards)",
-      "Hybrid damping stabilization system",
-      "Shipboard-safe operation (no argon required)",
-      "Real-time quality monitoring and control"
-    ],
-    applications: ["Surface vessels", "Submarines", "Aircraft carriers", "Support ships"]
-  },
-  {
-    icon: Shield,
-    name: "Sea Forge™ Land",
-    tagline: "Mobile Manufacturing for Ground Operations",
-    description: "Adapted Sea Forge™ technology for land-based military operations. Provides rapid on-site manufacturing capability for forward operating bases, maintenance depots, and mobile command units.",
-    features: [
-      "Ruggedized for field deployment",
-      "Rapid setup and teardown capability",
-      "Multi-material manufacturing support",
-      "Integrated logistics management",
-      "Secure communications and data handling",
-      "Autonomous operation modes"
-    ],
-    applications: ["Forward operating bases", "Maintenance depots", "Mobile command units", "Tactical operations"]
-  },
-  {
-    icon: Plane,
-    name: "Sea Forge™ Aerospace",
-    tagline: "Advanced Manufacturing for Aerial Platforms",
-    description: "Next-generation Sea Forge™ technology optimized for aerospace applications. Enables precision manufacturing for aircraft maintenance, satellite components, and space-based systems.",
-    features: [
-      "Aerospace-grade material compatibility",
-      "Precision tolerances for flight-critical components",
-      "Lightweight system architecture",
-      "Integration with existing MRO workflows",
-      "Certified quality assurance processes",
-      "Remote operation capability"
-    ],
-    applications: ["Aircraft maintenance", "Satellite components", "Space systems", "UAV platforms"]
-  }
-];
-
-const technologyFeatures = [
-  {
-    icon: Cpu,
-    title: "AI Prediction Engine",
-    description: "Proprietary machine learning algorithms that predict wave motion and environmental disturbances in real-time, enabling proactive compensation before disturbances affect manufacturing precision."
-  },
-  {
-    icon: Settings,
-    title: "Hybrid Damping System",
-    description: "Multi-stage damping technology combining passive isolation, active compensation, and predictive adjustment to achieve unprecedented stability in dynamic environments."
-  },
-  {
-    icon: Zap,
-    title: "Wire-Fed Manufacturing",
-    description: "Safe, efficient additive manufacturing using wire feedstock instead of hazardous powders, eliminating explosion risks and enabling operation in enclosed shipboard environments."
-  }
-];
+import { ArrowRight, CheckCircle, Shield, Cpu, Anchor } from "lucide-react";
 
 export default function Products() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/images/anchorprint-system-hero.jpg"
-            alt="Sea Forge Technology"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/85 to-secondary/60" />
+      <section className="relative py-24 bg-[#0d1e36] overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-[url('/images/technology-circuit-pattern.jpg')] bg-cover bg-center" />
         </div>
-        <div className="container relative z-10 py-20">
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-accent/20 border border-accent/40 rounded-sm">
-            <span className="text-xs font-semibold text-accent uppercase tracking-widest">Patent Pending Technology</span>
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
-            Sea Forge™<br />
-            <span className="text-accent">Product Family</span>
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Revolutionary AI 3D Printing Technology engineered for defense platforms across sea, land, and aerospace domains.
-          </p>
-        </div>
-      </section>
-
-      {/* Technology Overview */}
-      <section className="section-padding bg-background">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-4xl font-bold mb-4">Core Technology</h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Sea Forge™ Revolutionary AI 3D Printing Technology combines advanced AI, precision engineering, and innovative manufacturing to enable stable additive manufacturing in the most challenging environments.
+        <div className="container relative z-10">
+          <div className="max-w-3xl">
+            <p className="text-[#c9a227] font-semibold tracking-wider uppercase text-sm mb-4">Our Products</p>
+            <h1 className="font-display text-5xl md:text-6xl font-bold text-white mb-6">
+              Advanced Defense Solutions
+            </h1>
+            <p className="text-xl text-white/70 leading-relaxed">
+              Proprietary technology platforms engineered for the most demanding defense applications.
             </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {technologyFeatures.map((feature, i) => (
-              <Card key={i} className="p-8 card-enterprise">
-                <feature.icon className="w-12 h-12 text-accent mb-4" />
-                <h3 className="font-display font-bold text-xl mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </Card>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Product Lines */}
-      <section className="section-padding bg-muted/30">
+      {/* Sea Forge Product */}
+      <section className="py-24 bg-white">
         <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-4xl font-bold mb-4">Product Lines</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive solutions tailored for specific operational domains and requirements.
-            </p>
-          </div>
-          
-          <div className="space-y-16">
-            {products.map((product, i) => (
-              <div key={i} className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                <div className={i % 2 === 1 ? 'lg:order-2' : ''}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <product.icon className="w-10 h-10 text-accent" />
-                    <div>
-                      <h3 className="font-display font-bold text-2xl">{product.name}</h3>
-                      <p className="text-accent font-semibold">{product.tagline}</p>
-                    </div>
-                  </div>
-                  <p className="text-lg text-muted-foreground mb-6">{product.description}</p>
-                  
-                  <div className="mb-6">
-                    <h4 className="font-display font-bold mb-3">Key Features</h4>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                      {product.features.map((feature, j) => (
-                        <div key={j} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-1" />
-                          <span className="text-sm text-muted-foreground">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="mb-6">
-                    <h4 className="font-display font-bold mb-3">Applications</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {product.applications.map((app, j) => (
-                        <span key={j} className="px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-sm">
-                          {app}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <Link href="/contact">
-                    <a>
-                      <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                        Request Information
-                        <ArrowRight className="ml-2 w-4 h-4" />
-                      </Button>
-                    </a>
-                  </Link>
-                </div>
-                
-                <div className={`bg-secondary p-8 rounded-sm ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <div className="aspect-video bg-secondary-foreground/10 rounded-sm flex items-center justify-center">
-                    <product.icon className="w-24 h-24 text-accent" />
-                  </div>
-                </div>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-[#c9a227]/10 border border-[#c9a227]/30 rounded-sm px-4 py-2 mb-6">
+                <span className="w-2 h-2 bg-[#c9a227] rounded-full" />
+                <span className="text-[#c9a227] text-sm font-medium">Patent Pending</span>
               </div>
-            ))}
+              
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-[#0a1628] mb-6">
+                Sea Forge™
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Sea Forge™ represents a breakthrough in advanced manufacturing technology for defense applications. Our proprietary system enables manufacturing capabilities in operational environments where traditional methods are not feasible.
+              </p>
+
+              <div className="space-y-4 mb-10">
+                {[
+                  "AI-driven systems for enhanced precision",
+                  "Designed for demanding operational environments",
+                  "Reduces logistics dependencies significantly",
+                  "Enhances operational readiness and sustainability",
+                  "Multi-platform integration capability"
+                ].map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-[#c9a227] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <Link href="/contact">
+                <a>
+                  <Button className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-8">
+                    Request Information
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </a>
+              </Link>
+            </div>
+
+            <div className="relative">
+              <img
+                src="/images/anchorprint-system-hero.jpg"
+                alt="Sea Forge Technology"
+                className="w-full rounded shadow-2xl"
+              />
+              <div className="absolute -bottom-6 -right-6 bg-[#0d1e36] text-white px-8 py-6">
+                <p className="font-display font-bold text-xl text-[#c9a227]">Sea Forge™</p>
+                <p className="text-sm text-white/70">Revolutionary Technology</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Performance Metrics */}
-      <section className="section-padding bg-background">
+      {/* Technology Pillars */}
+      <section className="py-24 bg-[#f8f9fa]">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="font-display text-4xl font-bold mb-4">Performance Metrics</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Proven results that demonstrate the transformative impact of Sea Forge™ technology.
+            <p className="text-[#c9a227] font-semibold tracking-wider uppercase text-sm mb-4">Technology</p>
+            <h2 className="font-display text-4xl font-bold text-[#0a1628] mb-6">
+              Core Technology Pillars
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our technology platform is built on proprietary innovations that enable unprecedented capabilities.
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { metric: "<15 μm", label: "Precision Stability", detail: "Consistent accuracy in turbulent environments" },
-              { metric: "95%", label: "Lead Time Reduction", detail: "From 90 days to 4.5 days average" },
-              { metric: "514%", label: "3-Year ROI", detail: "Cumulative financial impact" },
-              { metric: "$1.8B", label: "Annual Savings", detail: "Navy maintenance cost potential" }
-            ].map((item, i) => (
-              <Card key={i} className="p-6 card-enterprise text-center">
-                <div className="text-4xl font-display font-bold text-accent mb-2">{item.metric}</div>
-                <h3 className="font-display font-bold mb-1">{item.label}</h3>
-                <p className="text-sm text-muted-foreground">{item.detail}</p>
-              </Card>
-            ))}
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 border-t-4 border-[#c9a227]">
+              <div className="w-14 h-14 bg-[#0d1e36] rounded flex items-center justify-center mb-6">
+                <Cpu className="w-7 h-7 text-[#c9a227]" />
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#0a1628] mb-4">Artificial Intelligence</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Proprietary AI systems that enable advanced prediction and real-time optimization for enhanced performance and precision.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 border-t-4 border-[#c9a227]">
+              <div className="w-14 h-14 bg-[#0d1e36] rounded flex items-center justify-center mb-6">
+                <Shield className="w-7 h-7 text-[#c9a227]" />
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#0a1628] mb-4">Advanced Manufacturing</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Next-generation manufacturing processes designed for defense-grade quality and reliability in operational environments.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 border-t-4 border-[#c9a227]">
+              <div className="w-14 h-14 bg-[#0d1e36] rounded flex items-center justify-center mb-6">
+                <Anchor className="w-7 h-7 text-[#c9a227]" />
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#0a1628] mb-4">Platform Integration</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Engineered for seamless integration across maritime, land, and aerospace platforms with minimal modification requirements.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Integration */}
-      <section className="section-padding bg-muted/30">
-        <div className="container max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl font-bold mb-4">Integration & Support</h2>
-            <p className="text-lg text-muted-foreground">
-              Comprehensive integration services and ongoing support for Sea Forge™ deployments.
+      {/* Applications */}
+      <section className="py-24 bg-[#0d1e36]">
+        <div className="container">
+          <div className="text-center mb-16">
+            <p className="text-[#c9a227] font-semibold tracking-wider uppercase text-sm mb-4">Applications</p>
+            <h2 className="font-display text-4xl font-bold text-white mb-6">
+              Defense Applications
+            </h2>
+            <p className="text-lg text-white/70 max-w-3xl mx-auto">
+              Sea Forge™ technology is designed for deployment across multiple defense domains.
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="p-6 card-enterprise">
-              <h3 className="font-display font-bold text-xl mb-4">Integration Services</h3>
-              <ul className="space-y-3">
-                {[
-                  "Platform-specific system design and engineering",
-                  "Installation and commissioning support",
-                  "Operator and maintenance training",
-                  "Integration with existing logistics systems",
-                  "Custom material qualification"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-muted-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-1" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white/5 border border-white/10 p-8">
+              <h3 className="font-display text-xl font-bold text-white mb-4">Maritime</h3>
+              <p className="text-white/60 leading-relaxed mb-4">
+                Surface vessels, submarines, and naval support platforms requiring advanced manufacturing capabilities at sea.
+              </p>
+              <ul className="space-y-2 text-sm text-white/50">
+                <li>• Surface combatants</li>
+                <li>• Submarine platforms</li>
+                <li>• Support vessels</li>
               </ul>
-            </Card>
-            
-            <Card className="p-6 card-enterprise">
-              <h3 className="font-display font-bold text-xl mb-4">Ongoing Support</h3>
-              <ul className="space-y-3">
-                {[
-                  "24/7 technical support availability",
-                  "Remote diagnostics and monitoring",
-                  "Preventive maintenance programs",
-                  "Software updates and enhancements",
-                  "Spare parts and consumables supply"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-muted-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-1" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+            </div>
+
+            <div className="bg-white/5 border border-white/10 p-8">
+              <h3 className="font-display text-xl font-bold text-white mb-4">Land</h3>
+              <p className="text-white/60 leading-relaxed mb-4">
+                Forward operating bases and mobile units requiring on-demand manufacturing capabilities.
+              </p>
+              <ul className="space-y-2 text-sm text-white/50">
+                <li>• Forward operating bases</li>
+                <li>• Mobile command units</li>
+                <li>• Expeditionary forces</li>
               </ul>
-            </Card>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 p-8">
+              <h3 className="font-display text-xl font-bold text-white mb-4">Aerospace</h3>
+              <p className="text-white/60 leading-relaxed mb-4">
+                Aviation and space-based applications requiring precision manufacturing in challenging environments.
+              </p>
+              <ul className="space-y-2 text-sm text-white/50">
+                <li>• Aircraft maintenance</li>
+                <li>• Space systems</li>
+                <li>• Unmanned platforms</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-secondary text-secondary-foreground">
-        <div className="container text-center">
-          <h2 className="font-display text-3xl font-bold mb-4">Ready to Learn More?</h2>
-          <p className="text-secondary-foreground/80 mb-8 max-w-xl mx-auto">
-            Contact our team to discuss how Sea Forge™ technology can enhance your platform's capabilities.
-          </p>
-          <Link href="/contact">
-            <a>
-              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                Request Product Information
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </a>
-          </Link>
+      <section className="py-20 bg-[#c9a227]">
+        <div className="container">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0a1628] mb-4">
+                Interested in Sea Forge™ Technology?
+              </h2>
+              <p className="text-[#0a1628]/80 text-lg">
+                Contact our team to discuss how our solutions can support your mission requirements.
+              </p>
+            </div>
+            <Link href="/contact">
+              <a>
+                <Button size="lg" className="bg-[#0a1628] hover:bg-[#0d1e36] text-white font-semibold uppercase tracking-wider text-sm px-10 py-6 whitespace-nowrap">
+                  Request Information
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
+              </a>
+            </Link>
+          </div>
         </div>
       </section>
     </Layout>
