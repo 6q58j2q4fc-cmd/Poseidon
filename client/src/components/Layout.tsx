@@ -68,19 +68,19 @@ export default function Layout({ children }: LayoutProps) {
       {/* Main Navigation */}
       <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/98 shadow-lg backdrop-blur-sm" : "bg-background"}`}>
         <nav className="container" aria-label="Main navigation">
-          <div className="flex items-center justify-between h-20 lg:h-24">
-            {/* Logo */}
+          <div className="flex items-center justify-between h-28 lg:h-36">
+            {/* Logo - MUCH LARGER */}
             <Link href="/">
-              <a className="flex items-center gap-4 group" aria-label="Poseidon Defense Industries Home">
+              <a className="flex items-center gap-5 group" aria-label="Poseidon Defense Industries Home">
                 <img
                   src="/images/poseidon-logo.png"
                   alt="Poseidon Defense Industries"
-                  className="h-16 w-16 lg:h-20 lg:w-20 transition-transform group-hover:scale-105"
+                  className="h-24 w-24 lg:h-32 lg:w-32 transition-transform group-hover:scale-105"
                 />
                 <div className="hidden sm:block">
-                  <div className="text-xs font-semibold text-accent tracking-widest">POSEIDON™</div>
-                  <span className="font-display font-bold text-lg lg:text-xl">Defense Industries</span>
-                  <div className="text-xs text-muted-foreground">Maritime Superiority Systems</div>
+                  <div className="text-sm font-semibold text-accent tracking-widest">POSEIDON™</div>
+                  <span className="font-display font-bold text-xl lg:text-2xl">Defense Industries</span>
+                  <div className="text-sm text-muted-foreground">Maritime Superiority Systems</div>
                 </div>
               </a>
             </Link>
@@ -168,17 +168,18 @@ export default function Layout({ children }: LayoutProps) {
         {/* Main Footer */}
         <div className="container py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-            {/* Company Info */}
+            {/* Company Info - MUCH LARGER LOGO */}
             <div className="lg:col-span-2">
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-5 mb-6">
                 <img
                   src="/images/poseidon-logo.png"
                   alt="Poseidon Defense Industries"
-                  className="h-20 w-20"
+                  className="h-28 w-28 lg:h-36 lg:w-36"
                 />
                 <div>
-                  <div className="text-xs font-semibold text-accent tracking-widest">POSEIDON™</div>
-                  <span className="font-display font-bold text-xl">Defense Industries</span>
+                  <div className="text-sm font-semibold text-accent tracking-widest">POSEIDON™</div>
+                  <span className="font-display font-bold text-2xl">Defense Industries</span>
+                  <div className="text-sm text-secondary-foreground/70">Maritime Superiority Systems</div>
                 </div>
               </div>
               <p className="text-secondary-foreground/80 text-sm mb-6 max-w-md">
@@ -206,14 +207,14 @@ export default function Layout({ children }: LayoutProps) {
               </ul>
             </div>
 
-            {/* Resources */}
+            {/* Legal & Policies */}
             <div>
-              <h4 className="font-display font-bold text-lg mb-4">Resources</h4>
+              <h4 className="font-display font-bold text-lg mb-4">Legal</h4>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/investors"><a className="hover:text-accent transition-colors">Investors</a></Link></li>
-                <li><Link href="/contact"><a className="hover:text-accent transition-colors">Contact</a></Link></li>
-                <li><Link href="/terms"><a className="hover:text-accent transition-colors">Terms of Service</a></Link></li>
                 <li><Link href="/privacy"><a className="hover:text-accent transition-colors">Privacy Policy</a></Link></li>
+                <li><Link href="/terms"><a className="hover:text-accent transition-colors">Terms of Service</a></Link></li>
+                <li><Link href="/ip-policy"><a className="hover:text-accent transition-colors">IP Policy</a></Link></li>
+                <li><Link href="/policies"><a className="hover:text-accent transition-colors">Policies & Procedures</a></Link></li>
                 <li><Link href="/cookies"><a className="hover:text-accent transition-colors">Cookie Notice</a></Link></li>
               </ul>
             </div>
@@ -225,6 +226,7 @@ export default function Layout({ children }: LayoutProps) {
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-accent" />
                   <span>
+                    ATT: Poseidon Defense Industries LLC<br />
                     828 Lane Allen Road, Ste 219<br />
                     Lexington, KY 40504<br />
                     Fayette County
@@ -246,13 +248,21 @@ export default function Layout({ children }: LayoutProps) {
         {/* Bottom Footer */}
         <div className="border-t border-secondary-foreground/20">
           <div className="container py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="flex items-center gap-4 text-xs text-secondary-foreground/60">
+            <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs text-secondary-foreground/60">
                 <span>© 2025 Poseidon Defense Industries LLC. All Rights Reserved.</span>
-                <span className="hidden md:inline">|</span>
-                <span>Sea Forge™ Revolutionary AI 3D Printing Technology - Patent Pending</span>
+                <span className="hidden lg:inline">|</span>
+                <Link href="/privacy"><a className="hover:text-accent transition-colors">Privacy</a></Link>
+                <span>|</span>
+                <Link href="/terms"><a className="hover:text-accent transition-colors">Terms</a></Link>
+                <span>|</span>
+                <Link href="/ip-policy"><a className="hover:text-accent transition-colors">IP Policy</a></Link>
+                <span>|</span>
+                <Link href="/policies"><a className="hover:text-accent transition-colors">Policies</a></Link>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-accent font-semibold">Sea Forge™ - Patent Pending</span>
+                <span className="text-xs text-secondary-foreground/60">|</span>
                 <span className="text-xs text-secondary-foreground/60">Proudly American</span>
                 <span className="text-3xl">🇺🇸</span>
               </div>

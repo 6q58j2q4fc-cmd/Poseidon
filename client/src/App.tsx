@@ -12,6 +12,8 @@ import Investors from "@/pages/Investors";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import Cookies from "@/pages/Cookies";
+import IPPolicy from "@/pages/IPPolicy";
+import Policies from "@/pages/Policies";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -30,6 +32,8 @@ function Router() {
       <Route path={"/terms"} component={Terms} />
       <Route path={"/privacy"} component={Privacy} />
       <Route path={"/cookies"} component={Cookies} />
+      <Route path={"/ip-policy"} component={IPPolicy} />
+      <Route path={"/policies"} component={Policies} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

@@ -1,128 +1,235 @@
 import Layout from "@/components/Layout";
+import { Card } from "@/components/ui/card";
+import { Shield, Eye, Lock, Globe, Users, FileText, AlertTriangle } from "lucide-react";
 
 export default function Privacy() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-secondary text-secondary-foreground py-20">
+      <section className="bg-secondary text-secondary-foreground py-16">
         <div className="container">
-          <h1 className="font-display text-5xl md:text-6xl font-bold mb-6">Privacy Policy</h1>
-          <p className="text-secondary-foreground/80">Last Updated: January 1, 2025</p>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Privacy Policy</h1>
+          <p className="text-lg text-secondary-foreground/90 max-w-3xl">
+            Poseidon Defense Industries' commitment to protecting your privacy and personal information.
+          </p>
+          <p className="text-sm text-secondary-foreground/60 mt-4">Effective Date: January 1, 2025 | Last Updated: January 4, 2025</p>
         </div>
       </section>
 
       {/* Content */}
       <section className="section-padding bg-background">
         <div className="container max-w-4xl">
+          {/* Introduction */}
+          <Card className="p-8 card-enterprise mb-8">
+            <div className="flex items-start gap-4">
+              <Shield className="w-8 h-8 text-accent flex-shrink-0" />
+              <div>
+                <h2 className="font-display text-2xl font-bold mb-4">Privacy Commitment</h2>
+                <p className="text-muted-foreground mb-4">
+                  Poseidon Defense Industries LLC ("PDI," "Company," "we," "us," or "our") is committed to protecting your privacy and ensuring the security of your personal information. As a defense contractor handling sensitive information, we maintain rigorous data protection standards that exceed typical commercial requirements.
+                </p>
+                <p className="text-muted-foreground">
+                  This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website PosDef.com (the "Site"), interact with our services, or engage with us in any capacity.
+                </p>
+              </div>
+            </div>
+          </Card>
+
           <div className="prose prose-lg max-w-none">
-            <h2 className="font-display text-2xl font-bold mb-4">Introduction</h2>
-            <p className="text-muted-foreground mb-6">
-              Poseidon Defense Industries LLC ("Company," "we," "us," or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website PosDef.com (the "Site"), and describes your privacy rights and how the law protects you.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Information We Collect</h2>
-            <h3 className="font-display text-xl font-bold mb-3 mt-6">Personal Data</h3>
+            {/* Information Collection */}
+            <h2 className="font-display text-3xl font-bold mb-6 flex items-center gap-3">
+              <Eye className="w-8 h-8 text-accent" />
+              1. Information We Collect
+            </h2>
+            
+            <h3 className="font-display text-xl font-bold mt-8 mb-4">1.1 Information You Provide</h3>
             <p className="text-muted-foreground mb-4">
-              We may collect personal identification information that you voluntarily provide to us when you:
+              We collect personal information that you voluntarily provide when you:
             </p>
-            <ul className="list-disc pl-6 text-muted-foreground mb-6 space-y-2">
-              <li>Fill out forms on our Site (such as contact forms or information request forms)</li>
-              <li>Subscribe to our newsletter or marketing communications</li>
-              <li>Apply for employment opportunities</li>
-              <li>Request information about our products or services</li>
-              <li>Correspond with us via email, phone, or other communication channels</li>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li>Complete contact forms or request information about our products and services</li>
+              <li>Subscribe to newsletters, press releases, or marketing communications</li>
+              <li>Apply for employment or contractor positions</li>
+              <li>Register for events, webinars, or conferences</li>
+              <li>Submit inquiries through our investor relations portal</li>
+              <li>Engage in business development discussions</li>
+              <li>Correspond with us via email, phone, mail, or other channels</li>
             </ul>
             <p className="text-muted-foreground mb-6">
-              This information may include your name, email address, phone number, company name, job title, mailing address, and any other information you choose to provide.
+              This information may include: name, email address, phone number, mailing address, company/organization name, job title, government agency affiliation, security clearance level (if voluntarily disclosed), and any other information you choose to provide.
             </p>
 
-            <h3 className="font-display text-xl font-bold mb-3 mt-6">Automatically Collected Information</h3>
-            <p className="text-muted-foreground mb-6">
-              When you visit our Site, we may automatically collect certain information about your device and your visit, including your IP address, browser type, operating system, referring URLs, pages viewed, links clicked, and the date and time of your visit. We may also collect information about how you interact with our Site using cookies and similar technologies.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">How We Use Your Information</h2>
+            <h3 className="font-display text-xl font-bold mt-8 mb-4">1.2 Automatically Collected Information</h3>
             <p className="text-muted-foreground mb-4">
-              We use the information we collect for various purposes, including to:
+              When you access our Site, we automatically collect certain technical information, including:
             </p>
-            <ul className="list-disc pl-6 text-muted-foreground mb-6 space-y-2">
-              <li>Provide, operate, and maintain our Site</li>
-              <li>Respond to your inquiries and fulfill your requests</li>
-              <li>Send you marketing and promotional communications (with your consent)</li>
-              <li>Process employment applications</li>
-              <li>Improve our Site and user experience</li>
-              <li>Analyze usage trends and preferences</li>
-              <li>Protect against fraud and unauthorized access</li>
-              <li>Comply with legal obligations</li>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li>Device information (type, operating system, browser type and version)</li>
+              <li>IP address and approximate geographic location</li>
+              <li>Pages visited, links clicked, and time spent on pages</li>
+              <li>Referring website or source</li>
+              <li>Date and time of access</li>
             </ul>
 
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Information Sharing and Disclosure</h2>
-            <p className="text-muted-foreground mb-4">
-              We may share your personal information in the following circumstances:
+            <h3 className="font-display text-xl font-bold mt-8 mb-4">1.3 Cookies and Tracking Technologies</h3>
+            <p className="text-muted-foreground mb-6">
+              We use cookies, web beacons, and similar technologies to enhance your experience, analyze Site usage, and support our marketing efforts. For detailed information about our use of cookies, please see our Cookie Notice.
             </p>
-            <ul className="list-disc pl-6 text-muted-foreground mb-6 space-y-2">
-              <li><strong>Service Providers:</strong> We may share your information with third-party vendors who perform services on our behalf, such as web hosting, data analysis, and email delivery.</li>
-              <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by law or in response to valid requests by public authorities.</li>
-              <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of all or a portion of our assets, your information may be transferred as part of that transaction.</li>
-              <li><strong>With Your Consent:</strong> We may share your information with third parties when you have given us your consent to do so.</li>
+
+            {/* Use of Information */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12 flex items-center gap-3">
+              <FileText className="w-8 h-8 text-accent" />
+              2. How We Use Your Information
+            </h2>
+            
+            <p className="text-muted-foreground mb-4">
+              We use collected information for the following purposes:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li><strong>Business Operations:</strong> To respond to inquiries, process requests, and facilitate business relationships</li>
+              <li><strong>Communications:</strong> To send relevant information about our products, services, and company news (with your consent)</li>
+              <li><strong>Employment:</strong> To evaluate job applications and manage the recruitment process</li>
+              <li><strong>Site Improvement:</strong> To analyze usage patterns and improve Site functionality and user experience</li>
+              <li><strong>Security:</strong> To protect against unauthorized access, fraud, and other security threats</li>
+              <li><strong>Legal Compliance:</strong> To comply with applicable laws, regulations, and legal processes</li>
+              <li><strong>Government Contracting:</strong> To support government contracting activities and compliance requirements</li>
             </ul>
 
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Data Security</h2>
-            <p className="text-muted-foreground mb-6">
-              We implement appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Data Retention</h2>
-            <p className="text-muted-foreground mb-6">
-              We will retain your personal information only for as long as is necessary for the purposes set out in this Privacy Policy, unless a longer retention period is required or permitted by law. When we no longer need to use your information, we will take reasonable steps to remove it from our systems and records or take steps to anonymize it so that you can no longer be identified.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Your Privacy Rights</h2>
+            {/* Information Sharing */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12 flex items-center gap-3">
+              <Users className="w-8 h-8 text-accent" />
+              3. Information Sharing and Disclosure
+            </h2>
+            
             <p className="text-muted-foreground mb-4">
-              Depending on your location, you may have certain rights regarding your personal information, including:
+              We do not sell your personal information. We may share your information in the following circumstances:
             </p>
-            <ul className="list-disc pl-6 text-muted-foreground mb-6 space-y-2">
-              <li><strong>Right to Access:</strong> You may request access to the personal information we hold about you.</li>
-              <li><strong>Right to Rectification:</strong> You may request that we correct any inaccurate or incomplete personal information.</li>
-              <li><strong>Right to Erasure:</strong> You may request that we delete your personal information in certain circumstances.</li>
-              <li><strong>Right to Restrict Processing:</strong> You may request that we restrict the processing of your personal information.</li>
-              <li><strong>Right to Data Portability:</strong> You may request to receive your personal information in a structured, commonly used format.</li>
-              <li><strong>Right to Object:</strong> You may object to the processing of your personal information for direct marketing purposes.</li>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li><strong>Service Providers:</strong> With trusted third-party vendors who perform services on our behalf (web hosting, analytics, email delivery) under contractual obligations to protect your information</li>
+              <li><strong>Government Authorities:</strong> When required by law, subpoena, court order, or government investigation, or to protect national security interests</li>
+              <li><strong>Business Partners:</strong> With business partners in connection with joint offerings or collaborative projects (with your consent)</li>
+              <li><strong>Corporate Transactions:</strong> In connection with mergers, acquisitions, or asset sales, subject to confidentiality agreements</li>
+              <li><strong>Legal Protection:</strong> To protect PDI's rights, property, or safety, or that of our employees, customers, or others</li>
             </ul>
 
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">California Privacy Rights</h2>
-            <p className="text-muted-foreground mb-6">
-              If you are a California resident, you may have additional rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information we collect, the right to delete your personal information, and the right to opt-out of the sale of your personal information. We do not sell personal information.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">International Data Transfers</h2>
-            <p className="text-muted-foreground mb-6">
-              Your information may be transferred to, and maintained on, computers located outside of your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those of your jurisdiction. If you are located outside the United States and choose to provide information to us, please note that we transfer the data to the United States and process it there.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Children's Privacy</h2>
-            <p className="text-muted-foreground mb-6">
-              Our Site is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe that your child has provided us with personal information, please contact us so that we can take appropriate action.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Changes to This Privacy Policy</h2>
-            <p className="text-muted-foreground mb-6">
-              We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date. You are advised to review this Privacy Policy periodically for any changes.
-            </p>
-
-            <h2 className="font-display text-2xl font-bold mb-4 mt-8">Contact Us</h2>
+            {/* Data Security */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12 flex items-center gap-3">
+              <Lock className="w-8 h-8 text-accent" />
+              4. Data Security
+            </h2>
+            
             <p className="text-muted-foreground mb-4">
-              If you have any questions about this Privacy Policy or our privacy practices, please contact us at:
+              As a defense contractor, PDI implements robust security measures to protect your information:
             </p>
-            <div className="bg-muted/30 p-6 rounded-sm text-muted-foreground">
-              <p className="font-semibold">Poseidon Defense Industries LLC</p>
-              <p>828 Lane Allen Road, Ste 219</p>
-              <p>Lexington, KY 40504</p>
-              <p>Fayette County</p>
-              <p className="mt-4">Email: privacy@PosDef.com</p>
-              <p>Phone: +1-857-386-0878</p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li>Encryption of data in transit and at rest using industry-standard protocols</li>
+              <li>Access controls limiting data access to authorized personnel</li>
+              <li>Regular security assessments and vulnerability testing</li>
+              <li>Employee training on data protection and security awareness</li>
+              <li>Incident response procedures for potential data breaches</li>
+              <li>Compliance with NIST 800-171 and CMMC requirements for applicable data</li>
+            </ul>
+            <p className="text-muted-foreground mb-6">
+              While we implement comprehensive security measures, no system can guarantee absolute security. We encourage you to take steps to protect your own information.
+            </p>
+
+            {/* Data Retention */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">5. Data Retention</h2>
+            <p className="text-muted-foreground mb-6">
+              We retain personal information for as long as necessary to fulfill the purposes for which it was collected, comply with legal obligations, resolve disputes, and enforce our agreements. Retention periods vary based on the type of information and applicable legal requirements. When information is no longer needed, we securely delete or anonymize it.
+            </p>
+
+            {/* Your Rights */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">6. Your Privacy Rights</h2>
+            <p className="text-muted-foreground mb-4">
+              Depending on your jurisdiction, you may have the following rights regarding your personal information:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li><strong>Access:</strong> Request access to the personal information we hold about you</li>
+              <li><strong>Correction:</strong> Request correction of inaccurate or incomplete information</li>
+              <li><strong>Deletion:</strong> Request deletion of your personal information (subject to legal retention requirements)</li>
+              <li><strong>Portability:</strong> Request a copy of your information in a portable format</li>
+              <li><strong>Opt-Out:</strong> Opt out of marketing communications at any time</li>
+              <li><strong>Restriction:</strong> Request restriction of processing in certain circumstances</li>
+            </ul>
+            <p className="text-muted-foreground mb-6">
+              To exercise these rights, please contact us using the information provided below. We will respond to requests within the timeframes required by applicable law.
+            </p>
+
+            {/* California Rights */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">7. California Privacy Rights (CCPA/CPRA)</h2>
+            <p className="text-muted-foreground mb-4">
+              California residents have additional rights under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA):
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
+              <li>Right to know what personal information is collected, used, and shared</li>
+              <li>Right to delete personal information (with certain exceptions)</li>
+              <li>Right to opt-out of the sale or sharing of personal information</li>
+              <li>Right to non-discrimination for exercising privacy rights</li>
+              <li>Right to correct inaccurate personal information</li>
+              <li>Right to limit use of sensitive personal information</li>
+            </ul>
+            <p className="text-muted-foreground mb-6">
+              <strong>We do not sell personal information.</strong> To submit a request, contact us at privacy@PosDef.com or call +1-857-386-0878.
+            </p>
+
+            {/* International Transfers */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12 flex items-center gap-3">
+              <Globe className="w-8 h-8 text-accent" />
+              8. International Data Transfers
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              PDI is headquartered in the United States. If you access our Site from outside the United States, your information may be transferred to, stored, and processed in the United States where data protection laws may differ from those in your country. By using our Site, you consent to such transfers. We implement appropriate safeguards for international data transfers in compliance with applicable law.
+            </p>
+
+            {/* Government Contractors */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12 flex items-center gap-3">
+              <AlertTriangle className="w-8 h-8 text-accent" />
+              9. Special Notice for Government Personnel
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              If you are a government employee or contractor, please be aware that information you provide may be subject to additional handling requirements under applicable government regulations. Do not submit classified information through this Site. For classified or sensitive government communications, please use appropriate secure channels.
+            </p>
+
+            {/* Children */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">10. Children's Privacy</h2>
+            <p className="text-muted-foreground mb-6">
+              Our Site is not directed to individuals under 18 years of age. We do not knowingly collect personal information from children. If we become aware that we have collected information from a child, we will take steps to delete such information promptly.
+            </p>
+
+            {/* Updates */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">11. Changes to This Policy</h2>
+            <p className="text-muted-foreground mb-6">
+              We may update this Privacy Policy periodically to reflect changes in our practices, technologies, legal requirements, or other factors. We will post the updated policy on this page with a revised "Last Updated" date. Material changes will be communicated through appropriate notice.
+            </p>
+
+            {/* Contact */}
+            <h2 className="font-display text-3xl font-bold mb-6 mt-12">12. Contact Us</h2>
+            <p className="text-muted-foreground mb-4">
+              For questions about this Privacy Policy, to exercise your privacy rights, or to raise privacy concerns:
+            </p>
+            <div className="bg-muted/30 p-6 rounded-sm mb-8">
+              <p className="text-muted-foreground">
+                <strong>Privacy Officer</strong><br />
+                Poseidon Defense Industries LLC<br />
+                828 Lane Allen Road, Ste 219<br />
+                Lexington, KY 40504<br />
+                Fayette County<br /><br />
+                Email: privacy@PosDef.com<br />
+                Phone: +1-857-386-0878
+              </p>
             </div>
           </div>
+
+          {/* Patent Notice */}
+          <Card className="p-6 bg-accent/10 border-accent">
+            <p className="text-center font-semibold text-accent">
+              Sea Forge™ Revolutionary AI 3D Printing Technology — Patent Pending<br />
+              <span className="text-sm font-normal text-muted-foreground">
+                © 2025 Poseidon Defense Industries LLC. All Rights Reserved.
+              </span>
+            </p>
+          </Card>
         </div>
       </section>
     </Layout>
