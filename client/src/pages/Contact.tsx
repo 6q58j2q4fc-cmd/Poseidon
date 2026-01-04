@@ -1,280 +1,321 @@
-import { Button } from "@/components/ui/button";
+import Layout from "@/components/Layout";
 import { Card } from "@/components/ui/card";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Mail, Phone, MapPin, Clock, Building2, Globe } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    company: "",
+    organization: "",
+    inquiryType: "",
     message: ""
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, this would send to a backend
-    console.log("Form submitted:", formData);
-    alert("Thank you for your inquiry. We will contact you shortly.");
-    setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+    toast.success("Thank you for your inquiry. Our team will respond within 24-48 business hours.");
+    setFormData({ name: "", email: "", phone: "", organization: "", inquiryType: "", message: "" });
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b-2 border-accent bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex items-center justify-between h-20">
-          <Link href="/">
-            <a className="flex items-center gap-3">
-              <img
-                src="/images/poseidon-logo.png"
-                alt="Poseidon Defense Industries"
-                className="h-16 w-16"
-              />
-              <div>
-                <div className="text-xs font-semibold text-accent">POSEIDON™</div>
-                <span className="font-display font-bold text-lg">Defense Industries</span>
-              </div>
-            </a>
-          </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/about">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">About</a>
-            </Link>
-            <Link href="/products">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Products</a>
-            </Link>
-            <Link href="/capabilities">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Capabilities</a>
-            </Link>
-            <Link href="/contact">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Contact</a>
-            </Link>
-          </div>
-          <Button size="sm" className="bg-accent hover:bg-accent/90 text-secondary">
-            Inquire Now
-          </Button>
+    <Layout>
+      {/* Hero Section */}
+      <section className="bg-secondary text-secondary-foreground py-20">
+        <div className="container">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-6">Contact Us</h1>
+          <p className="text-xl text-secondary-foreground/90 max-w-3xl">
+            Connect with Poseidon Defense Industries to explore partnership opportunities, request product information, or discuss your defense manufacturing requirements.
+          </p>
         </div>
-      </nav>
+      </section>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-secondary text-secondary-foreground py-20">
-          <div className="container">
-            <h1 className="font-display text-5xl md:text-6xl font-bold mb-6">
-              Contact Poseidon Defense Industries
-            </h1>
-            <p className="text-xl max-w-3xl">
-              Get in touch with our team to discuss partnership opportunities and Sea Forge™ Revolutionary AI 3D Printing Technology.
+      {/* Contact Info & Form */}
+      <section className="section-padding bg-background">
+        <div className="container">
+          <div className="grid lg:grid-cols-3 gap-12">
+            {/* Contact Information */}
+            <div className="lg:col-span-1 space-y-8">
+              <div>
+                <h2 className="font-display text-2xl font-bold mb-6">Get in Touch</h2>
+                <p className="text-muted-foreground mb-8">
+                  Our team is ready to assist with inquiries regarding Sea Forge™ Revolutionary AI 3D Printing Technology, partnership opportunities, and government contracting.
+                </p>
+              </div>
+
+              <Card className="p-6 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <Building2 className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold mb-2">Headquarters</h3>
+                    <p className="text-muted-foreground text-sm">
+                      ATT: Poseidon Defense Industries LLC<br />
+                      828 Lane Allen Road, Ste 219<br />
+                      Lexington, KY 40504<br />
+                      Fayette County
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <Mail className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold mb-2">Email</h3>
+                    <p className="text-muted-foreground text-sm">
+                      General Inquiries:<br />
+                      <a href="mailto:support@PosDef.com" className="text-accent hover:underline">support@PosDef.com</a>
+                    </p>
+                    <p className="text-muted-foreground text-sm mt-2">
+                      Business Development:<br />
+                      <a href="mailto:partnerships@PosDef.com" className="text-accent hover:underline">partnerships@PosDef.com</a>
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <Phone className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold mb-2">Phone</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Main: <a href="tel:+18573860878" className="text-accent hover:underline">+1-857-386-0878</a>
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <Globe className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold mb-2">Website</h3>
+                    <p className="text-muted-foreground text-sm">
+                      <a href="https://PosDef.com" className="text-accent hover:underline">PosDef.com</a>
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <Clock className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold mb-2">Business Hours</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Monday - Friday: 9:00 AM - 5:00 PM EST<br />
+                      Saturday - Sunday: Closed
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <Card className="p-8 card-enterprise">
+                <h2 className="font-display text-2xl font-bold mb-6">Send Us a Message</h2>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Full Name *</Label>
+                      <Input
+                        id="name"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="John Smith"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="john.smith@organization.gov"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+1-XXX-XXX-XXXX"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="organization">Organization *</Label>
+                      <Input
+                        id="organization"
+                        value={formData.organization}
+                        onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                        placeholder="Organization Name"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="inquiryType">Inquiry Type *</Label>
+                    <Select
+                      value={formData.inquiryType}
+                      onValueChange={(value) => setFormData({ ...formData, inquiryType: value })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select inquiry type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="government">Government Inquiry</SelectItem>
+                        <SelectItem value="partnership">Partnership Opportunity</SelectItem>
+                        <SelectItem value="product">Product Information</SelectItem>
+                        <SelectItem value="licensing">Technology Licensing</SelectItem>
+                        <SelectItem value="careers">Career Opportunities</SelectItem>
+                        <SelectItem value="media">Media/Press</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Message *</Label>
+                    <Textarea
+                      id="message"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Please describe your inquiry in detail..."
+                      rows={6}
+                      required
+                    />
+                  </div>
+
+                  <div className="pt-4">
+                    <Button type="submit" className="w-full md:w-auto bg-accent hover:bg-accent/90 text-accent-foreground">
+                      Submit Inquiry
+                    </Button>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground">
+                    By submitting this form, you agree to our Privacy Policy and Terms of Service. Your information will be handled in accordance with applicable data protection regulations.
+                  </p>
+                </form>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Government Contracting */}
+      <section className="section-padding bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-4xl font-bold mb-4">Government Contracting</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Poseidon Defense Industries is positioned to support government acquisition through multiple contracting vehicles.
             </p>
           </div>
-        </section>
 
-        {/* Contact Information */}
-        <section className="py-20 md:py-32 bg-background">
-          <div className="container">
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              {[
-                {
-                  icon: Phone,
-                  title: "Phone",
-                  content: "+1-857-386-0878",
-                  subtext: "Available Monday-Friday, 9AM-5PM EST"
-                },
-                {
-                  icon: Mail,
-                  title: "Email",
-                  content: "support@PosDef.com",
-                  subtext: "Response within 24 hours"
-                },
-                {
-                  icon: MapPin,
-                  title: "Headquarters",
-                  content: "Lexington, Kentucky",
-                  subtext: "Fayette County"
-                }
-              ].map((info, i) => (
-                <Card key={i} className="p-8 border-2 border-accent/30 text-center hover:border-accent transition-colors">
-                  <info.icon className="w-12 h-12 text-accent mx-auto mb-4" />
-                  <h3 className="font-display font-bold text-lg mb-2">{info.title}</h3>
-                  <p className="font-semibold text-lg mb-2">{info.content}</p>
-                  <p className="text-sm text-muted-foreground">{info.subtext}</p>
-                </Card>
-              ))}
-            </div>
-
-            {/* Full Address */}
-            <div className="bg-secondary/5 border-2 border-accent p-12 rounded-lg mb-16">
-              <h2 className="font-display text-2xl font-bold mb-6 text-accent">Mailing Address</h2>
-              <p className="text-lg leading-relaxed">
-                ATT: Poseidon Defense Industries LLC<br />
-                828 Lane Allen Road, Ste 219<br />
-                Lexington, KY 40504<br />
-                County: Fayette<br />
-                <br />
-                <span className="text-sm text-muted-foreground italic">Sea Forge™ Revolutionary AI 3D Printing Technology - Patent Pending</span>
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="p-6 card-enterprise">
+              <h3 className="font-display font-bold text-xl mb-3">CRADA</h3>
+              <p className="text-muted-foreground text-sm">
+                Cooperative Research and Development Agreements for collaborative technology development with government laboratories and agencies.
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Form */}
-        <section className="py-20 md:py-32 bg-muted/20">
-          <div className="container max-w-2xl">
-            <h2 className="font-display text-4xl font-bold mb-12 text-center">Send Us a Message</h2>
-            <Card className="p-12 border-2 border-accent/30">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-semibold mb-2">Full Name *</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-2 border-2 border-border rounded-sm focus:border-accent focus:outline-none transition-colors"
-                      placeholder="Your Name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold mb-2">Email *</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-2 border-2 border-border rounded-sm focus:border-accent focus:outline-none transition-colors"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-semibold mb-2">Phone</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border-2 border-border rounded-sm focus:border-accent focus:outline-none transition-colors"
-                      placeholder="+1 (555) 000-0000"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold mb-2">Company</label>
-                    <input
-                      type="text"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border-2 border-border rounded-sm focus:border-accent focus:outline-none transition-colors"
-                      placeholder="Your Company"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold mb-2">Message *</label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-4 py-2 border-2 border-border rounded-sm focus:border-accent focus:outline-none transition-colors resize-none"
-                    placeholder="Tell us about your inquiry..."
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-accent hover:bg-accent/90 text-secondary font-semibold"
-                >
-                  Send Inquiry
-                </Button>
-              </form>
+            </Card>
+            <Card className="p-6 card-enterprise">
+              <h3 className="font-display font-bold text-xl mb-3">OTA</h3>
+              <p className="text-muted-foreground text-sm">
+                Other Transaction Authority agreements for rapid prototyping and technology demonstration programs outside traditional FAR-based contracts.
+              </p>
+            </Card>
+            <Card className="p-6 card-enterprise">
+              <h3 className="font-display font-bold text-xl mb-3">Traditional Contracts</h3>
+              <p className="text-muted-foreground text-sm">
+                Standard government contracting through GSA schedules, direct contracts, and subcontracting arrangements with prime contractors.
+              </p>
             </Card>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Partnership Info */}
-        <section className="py-20 md:py-32 bg-background">
-          <div className="container max-w-3xl mx-auto">
-            <h2 className="font-display text-4xl font-bold mb-12 text-center">Partnership Opportunities</h2>
-            <div className="space-y-6 text-lg text-muted-foreground">
-              <p>
-                Poseidon Defense Industries actively seeks partnerships with government agencies, defense contractors, and technology innovators. We specialize in:
+      {/* B2B Partnerships */}
+      <section className="section-padding bg-background">
+        <div className="container max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-4xl font-bold mb-4">B2B Partnerships</h2>
+            <p className="text-lg text-muted-foreground">
+              Strategic collaboration opportunities for defense contractors and technology partners.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-6 card-enterprise">
+              <h3 className="font-display font-bold text-xl mb-3">Prime Contractors</h3>
+              <p className="text-muted-foreground text-sm mb-4">
+                Partner with Poseidon Defense Industries to integrate Sea Forge™ technology into your platform offerings and enhance your competitive positioning.
               </p>
-              <ul className="space-y-3 ml-6">
-                <li className="flex gap-3">
-                  <span className="text-accent font-bold">▪</span>
-                  <span>Government contracts (CRADA, OTA, and direct procurement)</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-accent font-bold">▪</span>
-                  <span>Defense contractor integrations and licensing</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-accent font-bold">▪</span>
-                  <span>Joint development and co-innovation programs</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-accent font-bold">▪</span>
-                  <span>Technology transfer and capability deployment</span>
-                </li>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>• Technology licensing agreements</li>
+                <li>• System integration support</li>
+                <li>• Joint proposal development</li>
+                <li>• Subcontracting arrangements</li>
               </ul>
-              <p className="pt-4">
-                Contact our business development team to explore how Sea Forge™ Revolutionary AI 3D Printing Technology can enhance your defense capabilities.
+            </Card>
+            <Card className="p-6 card-enterprise">
+              <h3 className="font-display font-bold text-xl mb-3">Technology Partners</h3>
+              <p className="text-muted-foreground text-sm mb-4">
+                Collaborate on advancing the state of the art in defense manufacturing through joint R&D and technology development programs.
               </p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-secondary text-secondary-foreground border-t-2 border-accent">
-        <div className="container py-12">
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="flex flex-col items-start">
-              <img
-                src="/images/poseidon-logo.png"
-                alt="Poseidon Defense Industries"
-                className="h-20 w-20 mb-4"
-              />
-              <h3 className="font-display font-bold text-lg mb-2">Poseidon™ Defense Industries</h3>
-              <p className="text-sm text-secondary-foreground/80">Maritime Superiority Systems</p>
-            </div>
-            <div>
-              <h4 className="font-display font-bold mb-4">Quick Links</h4>
-              <div className="space-y-2 text-sm">
-                <Link href="/"><a className="hover:text-accent transition-colors">Home</a></Link>
-                <Link href="/about"><a className="hover:text-accent transition-colors">About</a></Link>
-                <Link href="/products"><a className="hover:text-accent transition-colors">Products</a></Link>
-                <Link href="/contact"><a className="hover:text-accent transition-colors">Contact</a></Link>
-              </div>
-            </div>
-            <div className="text-4xl">🇺🇸</div>
-          </div>
-          <div className="border-t border-secondary-foreground/20 pt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-secondary-foreground/60">
-              <p>© 2025 Poseidon Defense Industries LLC. All Rights Reserved.</p>
-              <p>Sea Forge™ Technology - Patent Pending</p>
-            </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>• Joint research initiatives</li>
+                <li>• Technology co-development</li>
+                <li>• Academic partnerships</li>
+                <li>• Innovation consortiums</li>
+              </ul>
+            </Card>
           </div>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-secondary text-secondary-foreground">
+        <div className="container text-center">
+          <h2 className="font-display text-3xl font-bold mb-4">Ready to Get Started?</h2>
+          <p className="text-secondary-foreground/80 mb-8 max-w-xl mx-auto">
+            Contact our team today to discuss how Sea Forge™ Revolutionary AI 3D Printing Technology can support your mission.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mailto:support@PosDef.com">
+              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Mail className="mr-2 w-4 h-4" />
+                Email Us
+              </Button>
+            </a>
+            <a href="tel:+18573860878">
+              <Button variant="outline" className="border-secondary-foreground text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary">
+                <Phone className="mr-2 w-4 h-4" />
+                Call Us
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 }

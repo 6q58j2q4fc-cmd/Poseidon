@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Sora', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -46,84 +46,115 @@
 }
 
 :root {
-  /* Military Defense Color Scheme */
-  --military-black: oklch(0.15 0.02 264);
-  --military-navy: oklch(0.18 0.08 264);
-  --military-dark-blue: oklch(0.22 0.10 264);
-  --military-blue: oklch(0.28 0.12 264);
-  --military-gold: oklch(0.65 0.18 70);
-  --military-accent: oklch(0.70 0.20 70);
-  --steel-gray: oklch(0.40 0.05 264);
-  --light-gray: oklch(0.92 0.02 264);
+  /* Enterprise Defense Industry Color Palette */
+  /* Deep Navy Blues - Authority & Trust */
+  --navy-900: oklch(0.12 0.06 260);
+  --navy-800: oklch(0.16 0.07 260);
+  --navy-700: oklch(0.20 0.08 260);
+  --navy-600: oklch(0.25 0.09 260);
+  --navy-500: oklch(0.32 0.10 260);
   
-  --primary: oklch(0.28 0.12 264);
+  /* Metallic Silvers - Precision & Technology */
+  --silver-100: oklch(0.96 0.01 260);
+  --silver-200: oklch(0.92 0.02 260);
+  --silver-300: oklch(0.85 0.02 260);
+  --silver-400: oklch(0.70 0.03 260);
+  --silver-500: oklch(0.55 0.04 260);
+  
+  /* Steel Greys - Industrial Strength */
+  --steel-100: oklch(0.94 0.01 250);
+  --steel-200: oklch(0.88 0.02 250);
+  --steel-300: oklch(0.75 0.02 250);
+  --steel-400: oklch(0.60 0.03 250);
+  --steel-500: oklch(0.45 0.04 250);
+  
+  /* Gold Accent - Excellence & Achievement */
+  --gold-400: oklch(0.75 0.16 75);
+  --gold-500: oklch(0.68 0.18 72);
+  --gold-600: oklch(0.60 0.20 70);
+  
+  /* Semantic Colors */
+  --primary: oklch(0.20 0.08 260);
   --primary-foreground: oklch(0.98 0.01 0);
-  --sidebar-primary: oklch(0.18 0.08 264);
-  --sidebar-primary-foreground: oklch(0.98 0.01 0);
-  --chart-1: oklch(0.70 0.20 70);
-  --chart-2: oklch(0.28 0.12 264);
-  --chart-3: oklch(0.22 0.10 264);
-  --chart-4: oklch(0.18 0.08 264);
-  --chart-5: oklch(0.15 0.05 264);
+  --secondary: oklch(0.16 0.07 260);
+  --secondary-foreground: oklch(0.96 0.01 260);
+  --accent: oklch(0.68 0.18 72);
+  --accent-foreground: oklch(0.12 0.06 260);
+  
+  --background: oklch(0.99 0.005 260);
+  --foreground: oklch(0.12 0.06 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.06 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.06 260);
+  
+  --muted: oklch(0.94 0.01 250);
+  --muted-foreground: oklch(0.45 0.04 250);
+  
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 0);
+  
+  --border: oklch(0.90 0.02 260);
+  --input: oklch(0.90 0.02 260);
+  --ring: oklch(0.68 0.18 72);
+  
   --radius: 0.25rem;
-  --background: oklch(0.98 0.01 0);
-  --foreground: oklch(0.15 0.02 264);
-  --card: oklch(0.99 0.01 0);
-  --card-foreground: oklch(0.15 0.02 264);
-  --popover: oklch(0.99 0.01 0);
-  --popover-foreground: oklch(0.15 0.02 264);
-  --secondary: oklch(0.18 0.08 264);
-  --secondary-foreground: oklch(0.98 0.01 0);
-  --muted: oklch(0.88 0.02 264);
-  --muted-foreground: oklch(0.45 0.08 264);
-  --accent: oklch(0.70 0.20 70);
-  --accent-foreground: oklch(0.15 0.02 264);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.02 264);
-  --input: oklch(0.90 0.02 264);
-  --ring: oklch(0.70 0.20 70);
-  --sidebar: oklch(0.18 0.08 264);
-  --sidebar-foreground: oklch(0.98 0.01 0);
-  --sidebar-accent: oklch(0.70 0.20 70);
-  --sidebar-accent-foreground: oklch(0.15 0.02 264);
-  --sidebar-border: oklch(0.25 0.08 264);
-  --sidebar-ring: oklch(0.70 0.20 70);
+  
+  /* Chart Colors */
+  --chart-1: oklch(0.68 0.18 72);
+  --chart-2: oklch(0.32 0.10 260);
+  --chart-3: oklch(0.55 0.04 260);
+  --chart-4: oklch(0.20 0.08 260);
+  --chart-5: oklch(0.75 0.16 75);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.16 0.07 260);
+  --sidebar-foreground: oklch(0.96 0.01 260);
+  --sidebar-primary: oklch(0.20 0.08 260);
+  --sidebar-primary-foreground: oklch(0.98 0.01 0);
+  --sidebar-accent: oklch(0.68 0.18 72);
+  --sidebar-accent-foreground: oklch(0.12 0.06 260);
+  --sidebar-border: oklch(0.25 0.09 260);
+  --sidebar-ring: oklch(0.68 0.18 72);
 }
 
 .dark {
-  --primary: oklch(0.70 0.20 70);
-  --primary-foreground: oklch(0.15 0.02 264);
-  --sidebar-primary: oklch(0.28 0.12 264);
-  --sidebar-primary-foreground: oklch(0.98 0.01 0);
-  --background: oklch(0.12 0.04 264);
-  --foreground: oklch(0.92 0.02 264);
-  --card: oklch(0.18 0.06 264);
-  --card-foreground: oklch(0.92 0.02 264);
-  --popover: oklch(0.18 0.06 264);
-  --popover-foreground: oklch(0.92 0.02 264);
-  --secondary: oklch(0.22 0.10 264);
-  --secondary-foreground: oklch(0.92 0.02 264);
-  --muted: oklch(0.30 0.08 264);
-  --muted-foreground: oklch(0.70 0.08 264);
-  --accent: oklch(0.70 0.20 70);
-  --accent-foreground: oklch(0.12 0.04 264);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.28 0.08 264);
-  --input: oklch(0.22 0.06 264);
-  --ring: oklch(0.70 0.20 70);
-  --chart-1: oklch(0.70 0.20 70);
-  --chart-2: oklch(0.55 0.18 70);
-  --chart-3: oklch(0.28 0.12 264);
-  --chart-4: oklch(0.22 0.10 264);
-  --chart-5: oklch(0.18 0.08 264);
-  --sidebar: oklch(0.15 0.05 264);
-  --sidebar-foreground: oklch(0.92 0.02 264);
-  --sidebar-accent: oklch(0.70 0.20 70);
-  --sidebar-accent-foreground: oklch(0.12 0.04 264);
-  --sidebar-border: oklch(0.28 0.08 264);
-  --sidebar-ring: oklch(0.70 0.20 70);
+  --primary: oklch(0.68 0.18 72);
+  --primary-foreground: oklch(0.12 0.06 260);
+  --secondary: oklch(0.20 0.08 260);
+  --secondary-foreground: oklch(0.96 0.01 260);
+  --accent: oklch(0.75 0.16 75);
+  --accent-foreground: oklch(0.12 0.06 260);
+  
+  --background: oklch(0.10 0.05 260);
+  --foreground: oklch(0.94 0.01 250);
+  --card: oklch(0.14 0.06 260);
+  --card-foreground: oklch(0.94 0.01 250);
+  --popover: oklch(0.14 0.06 260);
+  --popover-foreground: oklch(0.94 0.01 250);
+  
+  --muted: oklch(0.22 0.07 260);
+  --muted-foreground: oklch(0.70 0.03 260);
+  
+  --destructive: oklch(0.60 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 0);
+  
+  --border: oklch(0.25 0.07 260);
+  --input: oklch(0.20 0.06 260);
+  --ring: oklch(0.68 0.18 72);
+  
+  --chart-1: oklch(0.75 0.16 75);
+  --chart-2: oklch(0.55 0.15 72);
+  --chart-3: oklch(0.45 0.10 260);
+  --chart-4: oklch(0.35 0.08 260);
+  --chart-5: oklch(0.68 0.18 72);
+  
+  --sidebar: oklch(0.12 0.05 260);
+  --sidebar-foreground: oklch(0.94 0.01 250);
+  --sidebar-accent: oklch(0.68 0.18 72);
+  --sidebar-accent-foreground: oklch(0.10 0.05 260);
+  --sidebar-border: oklch(0.25 0.07 260);
+  --sidebar-ring: oklch(0.68 0.18 72);
 }
 
 @layer base {
@@ -131,19 +162,25 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold;
+    @apply font-display font-bold tracking-tight;
   }
   h1 {
-    @apply text-5xl tracking-tight;
+    @apply text-5xl md:text-6xl lg:text-7xl leading-tight;
   }
   h2 {
-    @apply text-4xl tracking-tight;
+    @apply text-3xl md:text-4xl lg:text-5xl;
   }
   h3 {
-    @apply text-2xl tracking-tight;
+    @apply text-xl md:text-2xl;
+  }
+  h4 {
+    @apply text-lg md:text-xl;
+  }
+  p {
+    @apply leading-relaxed;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -159,24 +196,11 @@
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -187,16 +211,117 @@
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1400px;
     }
   }
+
+  /* Enterprise Button Styles */
+  .btn-enterprise {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-sm uppercase tracking-wider transition-all duration-300 bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-sm uppercase tracking-wider transition-all duration-300 bg-secondary text-secondary-foreground hover:bg-secondary/90;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-sm uppercase tracking-wider transition-all duration-300 border-2 border-current bg-transparent hover:bg-foreground hover:text-background;
+  }
+
+  /* Card Styles */
+  .card-enterprise {
+    @apply bg-card border border-border shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+
+  /* Section Styles */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Gradient Overlays */
+  .gradient-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-transparent;
+  }
+
+  /* Metallic Text Effect */
+  .text-metallic {
+    background: linear-gradient(135deg, #c0c0c0 0%, #ffffff 50%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus Styles for Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-foreground;
+}
+
+/* Animation Classes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
 }

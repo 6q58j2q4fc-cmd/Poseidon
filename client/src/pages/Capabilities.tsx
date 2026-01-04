@@ -1,267 +1,341 @@
-import { Button } from "@/components/ui/button";
+import Layout from "@/components/Layout";
 import { Card } from "@/components/ui/card";
-import { CheckCircle2, Wrench, Lightbulb, Rocket } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Cpu, Shield, Zap, Settings, Anchor, Plane, CheckCircle2, Award, Users, Target } from "lucide-react";
 import { Link } from "wouter";
+
+const capabilities = [
+  {
+    icon: Cpu,
+    title: "Artificial Intelligence",
+    description: "Advanced AI systems for predictive analytics, real-time optimization, and autonomous decision support across defense platforms.",
+    details: [
+      "Machine learning for environmental prediction",
+      "Real-time motion compensation algorithms",
+      "Predictive maintenance systems",
+      "Autonomous operation capabilities",
+      "Decision support systems"
+    ]
+  },
+  {
+    icon: Settings,
+    title: "Advanced Manufacturing",
+    description: "Cutting-edge additive manufacturing technologies enabling on-demand production in operational environments.",
+    details: [
+      "Wire-fed additive manufacturing",
+      "Multi-material fabrication",
+      "Precision tolerances (<15 μm)",
+      "Quality assurance systems",
+      "Material qualification processes"
+    ]
+  },
+  {
+    icon: Shield,
+    title: "Systems Integration",
+    description: "Comprehensive integration services connecting advanced manufacturing with existing platform systems and logistics networks.",
+    details: [
+      "Platform-specific engineering",
+      "Logistics system integration",
+      "Data management solutions",
+      "Secure communications",
+      "Interoperability standards"
+    ]
+  },
+  {
+    icon: Zap,
+    title: "Research & Development",
+    description: "Continuous innovation through dedicated R&D programs advancing the state of the art in defense manufacturing.",
+    details: [
+      "Materials science research",
+      "Process optimization",
+      "Next-generation systems",
+      "Academic partnerships",
+      "Technology roadmapping"
+    ]
+  }
+];
+
+const domains = [
+  {
+    icon: Anchor,
+    title: "Maritime",
+    description: "Naval surface vessels, submarines, aircraft carriers, and support ships. Sea Forge™ technology enables stable manufacturing in turbulent maritime environments."
+  },
+  {
+    icon: Shield,
+    title: "Land",
+    description: "Forward operating bases, maintenance depots, mobile command units, and tactical operations. Ruggedized systems for field deployment."
+  },
+  {
+    icon: Plane,
+    title: "Aerospace",
+    description: "Aircraft maintenance, satellite components, space systems, and UAV platforms. Precision manufacturing for flight-critical applications."
+  }
+];
+
+const certifications = [
+  "ISO 9001:2015 Quality Management",
+  "AS9100D Aerospace Quality",
+  "ITAR Registered",
+  "NIST 800-171 Compliant",
+  "Cybersecurity Maturity Model Certification (CMMC)"
+];
 
 export default function Capabilities() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b-2 border-accent bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex items-center justify-between h-20">
-          <Link href="/">
-            <a className="flex items-center gap-3">
-              <img
-                src="/images/poseidon-logo.png"
-                alt="Poseidon Defense Industries"
-                className="h-16 w-16"
-              />
-              <div>
-                <div className="text-xs font-semibold text-accent">POSEIDON™</div>
-                <span className="font-display font-bold text-lg">Defense Industries</span>
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/images/technology-circuit-pattern.jpg"
+            alt="Advanced Technology"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/85 to-secondary/60" />
+        </div>
+        <div className="container relative z-10 py-20">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">Capabilities</h1>
+          <p className="text-xl text-white/90 max-w-3xl">
+            World-class expertise in AI, advanced manufacturing, and systems integration for defense applications across sea, land, and aerospace domains.
+          </p>
+        </div>
+      </section>
+
+      {/* Core Capabilities */}
+      <section className="section-padding bg-background">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-4xl font-bold mb-4">Core Capabilities</h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              Poseidon Defense Industries brings together expertise across multiple disciplines to deliver integrated solutions for defense manufacturing challenges.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            {capabilities.map((cap, i) => (
+              <Card key={i} className="p-8 card-enterprise">
+                <div className="flex items-start gap-4">
+                  <cap.icon className="w-12 h-12 text-accent flex-shrink-0" />
+                  <div>
+                    <h3 className="font-display font-bold text-2xl mb-3">{cap.title}</h3>
+                    <p className="text-muted-foreground mb-4">{cap.description}</p>
+                    <ul className="space-y-2">
+                      {cap.details.map((detail, j) => (
+                        <li key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Operational Domains */}
+      <section className="section-padding bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-4xl font-bold mb-4">Operational Domains</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Sea Forge™ Revolutionary AI 3D Printing Technology is engineered for deployment across all major defense domains.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {domains.map((domain, i) => (
+              <Card key={i} className="p-8 card-enterprise text-center">
+                <domain.icon className="w-16 h-16 text-accent mx-auto mb-4" />
+                <h3 className="font-display font-bold text-2xl mb-3">{domain.title}</h3>
+                <p className="text-muted-foreground">{domain.description}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Expertise */}
+      <section className="section-padding bg-background">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="font-display text-4xl font-bold mb-6">Technical Expertise</h2>
+              <p className="text-lg text-muted-foreground mb-6">
+                Our team brings together world-class expertise from leading institutions and decades of defense industry experience. This unique combination enables us to solve complex challenges that others cannot.
+              </p>
+              
+              <div className="grid sm:grid-cols-3 gap-6 mb-8">
+                <div className="text-center">
+                  <Award className="w-10 h-10 text-accent mx-auto mb-2" />
+                  <div className="font-display font-bold">MIT Alumni</div>
+                  <p className="text-sm text-muted-foreground">Engineering Excellence</p>
+                </div>
+                <div className="text-center">
+                  <Users className="w-10 h-10 text-accent mx-auto mb-2" />
+                  <div className="font-display font-bold">Harvard Alumni</div>
+                  <p className="text-sm text-muted-foreground">Design Thinking</p>
+                </div>
+                <div className="text-center">
+                  <Target className="w-10 h-10 text-accent mx-auto mb-2" />
+                  <div className="font-display font-bold">Defense Veterans</div>
+                  <p className="text-sm text-muted-foreground">Industry Experience</p>
+                </div>
               </div>
+              
+              <Link href="/about#leadership">
+                <a>
+                  <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                    Meet Our Team
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </a>
+              </Link>
+            </div>
+            
+            <div className="bg-secondary text-secondary-foreground p-8 rounded-sm">
+              <h3 className="font-display text-2xl font-bold mb-6">Certifications & Compliance</h3>
+              <p className="text-secondary-foreground/80 mb-6">
+                Poseidon Defense Industries maintains the highest standards of quality, security, and regulatory compliance.
+              </p>
+              <ul className="space-y-4">
+                {certifications.map((cert, i) => (
+                  <li key={i} className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
+                    <span>{cert}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Intellectual Property */}
+      <section className="section-padding bg-muted/30">
+        <div className="container max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-4xl font-bold mb-4">Intellectual Property</h2>
+            <p className="text-lg text-muted-foreground">
+              Comprehensive IP protection for our revolutionary technologies.
+            </p>
+          </div>
+          
+          <Card className="p-8 card-enterprise">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="font-display font-bold text-xl mb-4">Patent Portfolio</h3>
+                <p className="text-muted-foreground mb-4">
+                  Sea Forge™ Revolutionary AI 3D Printing Technology is protected by a comprehensive patent portfolio covering:
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    "AI prediction algorithms for motion compensation",
+                    "Hybrid damping system architecture",
+                    "Wire-fed additive manufacturing processes",
+                    "Real-time quality monitoring systems",
+                    "Platform integration methodologies"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-display font-bold text-xl mb-4">Trade Secrets</h3>
+                <p className="text-muted-foreground mb-4">
+                  In addition to our patent portfolio, Poseidon Defense Industries maintains extensive trade secret protection for:
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    "Proprietary AI training methodologies",
+                    "Advanced materials formulations",
+                    "Manufacturing process parameters",
+                    "System calibration procedures",
+                    "Performance optimization techniques"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="mt-8 pt-6 border-t border-border text-center">
+              <p className="text-accent font-semibold">Sea Forge™ Revolutionary AI 3D Printing Technology — Patent Pending</p>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Partnership Models */}
+      <section className="section-padding bg-background">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-4xl font-bold mb-4">Partnership Models</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Flexible engagement options to meet diverse customer requirements.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Technology Licensing",
+                description: "License Sea Forge™ technology for integration into your own platforms and systems.",
+                features: ["IP licensing agreements", "Technical support", "Training programs", "Updates and enhancements"]
+              },
+              {
+                title: "System Integration",
+                description: "Full-service integration of Sea Forge™ systems into your existing platforms.",
+                features: ["Custom engineering", "Installation support", "Commissioning", "Ongoing maintenance"]
+              },
+              {
+                title: "Strategic Partnership",
+                description: "Long-term collaboration for joint development and market expansion.",
+                features: ["Joint R&D programs", "Co-development", "Market access", "Revenue sharing"]
+              }
+            ].map((model, i) => (
+              <Card key={i} className="p-6 card-enterprise">
+                <h3 className="font-display font-bold text-xl mb-3">{model.title}</h3>
+                <p className="text-muted-foreground mb-4">{model.description}</p>
+                <ul className="space-y-2">
+                  {model.features.map((feature, j) => (
+                    <li key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-secondary text-secondary-foreground">
+        <div className="container text-center">
+          <h2 className="font-display text-3xl font-bold mb-4">Explore Partnership Opportunities</h2>
+          <p className="text-secondary-foreground/80 mb-8 max-w-xl mx-auto">
+            Contact our business development team to discuss how Poseidon Defense Industries can support your mission.
+          </p>
+          <Link href="/contact">
+            <a>
+              <Button className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                Contact Business Development
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
             </a>
           </Link>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/about">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">About</a>
-            </Link>
-            <Link href="/products">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Products</a>
-            </Link>
-            <Link href="/capabilities">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Capabilities</a>
-            </Link>
-            <Link href="/contact">
-              <a className="text-sm font-semibold hover:text-accent transition-colors">Contact</a>
-            </Link>
-          </div>
-          <Button size="sm" className="bg-accent hover:bg-accent/90 text-secondary">
-            Inquire Now
-          </Button>
         </div>
-      </nav>
-
-      {/* Main Content */}
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-secondary text-secondary-foreground py-20">
-          <div className="container">
-            <h1 className="font-display text-5xl md:text-6xl font-bold mb-6">
-              Defense Innovation Capabilities
-            </h1>
-            <p className="text-xl max-w-3xl">
-              Comprehensive expertise spanning advanced manufacturing, AI systems, and integrated defense solutions.
-            </p>
-          </div>
-        </section>
-
-        {/* Core Capabilities */}
-        <section className="py-20 md:py-32 bg-background">
-          <div className="container">
-            <h2 className="font-display text-4xl font-bold mb-16 text-center">Core Competencies</h2>
-            <div className="grid md:grid-cols-2 gap-12">
-              {[
-                {
-                  icon: Wrench,
-                  title: "Advanced Manufacturing",
-                  capabilities: [
-                    "Additive manufacturing systems (wire-fed, powder-based)",
-                    "Subtractive precision machining",
-                    "Hybrid manufacturing processes",
-                    "Material science and composites",
-                    "Quality assurance and testing",
-                    "Supply chain optimization"
-                  ]
-                },
-                {
-                  icon: Lightbulb,
-                  title: "AI & Autonomous Systems",
-                  capabilities: [
-                    "Predictive analytics and modeling",
-                    "Real-time system optimization",
-                    "Machine learning algorithms",
-                    "Decision support systems",
-                    "Autonomous operation modes",
-                    "Data analysis and visualization"
-                  ]
-                },
-                {
-                  icon: Rocket,
-                  title: "Systems Integration",
-                  capabilities: [
-                    "Multi-platform system architecture",
-                    "Sea, land, and aerospace integration",
-                    "Logistics optimization",
-                    "Operational readiness enhancement",
-                    "Interoperability solutions",
-                    "End-to-end system design"
-                  ]
-                },
-                {
-                  icon: CheckCircle2,
-                  title: "Research & Development",
-                  capabilities: [
-                    "Next-generation manufacturing technologies",
-                    "Advanced materials research",
-                    "System architecture innovation",
-                    "Prototype development",
-                    "Testing and validation",
-                    "Patent development and IP protection"
-                  ]
-                }
-              ].map((capability, i) => (
-                <Card key={i} className="p-8 border-2 border-accent/30 hover:border-accent transition-colors">
-                  <capability.icon className="w-12 h-12 text-accent mb-4" />
-                  <h3 className="font-display font-bold text-2xl mb-6">{capability.title}</h3>
-                  <ul className="space-y-3">
-                    {capability.capabilities.map((cap, j) => (
-                      <li key={j} className="flex gap-3">
-                        <span className="text-accent font-bold text-lg">▪</span>
-                        <span className="text-muted-foreground">{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Domain Expertise */}
-        <section className="py-20 md:py-32 bg-muted/20">
-          <div className="container">
-            <h2 className="font-display text-4xl font-bold mb-16 text-center">Domain Expertise</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  domain: "Maritime Defense",
-                  expertise: [
-                    "Naval platform integration",
-                    "Submarine systems",
-                    "Coastal operations",
-                    "Fleet logistics",
-                    "Ocean environment engineering"
-                  ]
-                },
-                {
-                  domain: "Land Operations",
-                  expertise: [
-                    "Ground vehicle systems",
-                    "Tactical deployment",
-                    "Mobile operations",
-                    "Supply chain management",
-                    "Rapid response logistics"
-                  ]
-                },
-                {
-                  domain: "Aerospace Systems",
-                  expertise: [
-                    "Aircraft manufacturing",
-                    "Space platform systems",
-                    "Precision components",
-                    "Extreme environment engineering",
-                    "Autonomous flight systems"
-                  ]
-                }
-              ].map((domain, i) => (
-                <Card key={i} className="p-8 border-2 border-accent/20">
-                  <h3 className="font-display font-bold text-xl mb-6 text-accent">{domain.domain}</h3>
-                  <ul className="space-y-3">
-                    {domain.expertise.map((exp, j) => (
-                      <li key={j} className="flex gap-2">
-                        <span className="text-accent">►</span>
-                        <span className="text-sm text-muted-foreground">{exp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Certifications & Standards */}
-        <section className="py-20 md:py-32 bg-background">
-          <div className="container max-w-3xl mx-auto">
-            <h2 className="font-display text-4xl font-bold mb-12 text-center">Standards & Compliance</h2>
-            <div className="bg-secondary/5 border-2 border-accent p-12 rounded-lg">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="font-display font-bold text-lg text-accent mb-4">Military Standards</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li className="flex gap-2"><span className="text-accent">✓</span> MIL-STD compliance</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> ITAR regulations</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> Defense contractor requirements</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> Security clearance ready</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-lg text-accent mb-4">Quality Standards</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li className="flex gap-2"><span className="text-accent">✓</span> ISO 9001 certified</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> AS9100 aerospace standard</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> Advanced testing protocols</li>
-                    <li className="flex gap-2"><span className="text-accent">✓</span> Continuous improvement</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20 md:py-32 bg-secondary text-secondary-foreground">
-          <div className="container text-center max-w-3xl mx-auto">
-            <h2 className="font-display text-4xl font-bold mb-6">
-              Explore Partnership Opportunities
-            </h2>
-            <p className="text-lg mb-8">
-              Discover how Poseidon Defense Industries' capabilities can enhance your defense platform.
-            </p>
-            <Link href="/contact">
-              <a>
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-secondary">
-                  Contact Our Team
-                </Button>
-              </a>
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-secondary text-secondary-foreground border-t-2 border-accent">
-        <div className="container py-12">
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="flex flex-col items-start">
-              <img
-                src="/images/poseidon-logo.png"
-                alt="Poseidon Defense Industries"
-                className="h-20 w-20 mb-4"
-              />
-              <h3 className="font-display font-bold text-lg mb-2">Poseidon™ Defense Industries</h3>
-              <p className="text-sm text-secondary-foreground/80">Maritime Superiority Systems</p>
-            </div>
-            <div>
-              <h4 className="font-display font-bold mb-4">Quick Links</h4>
-              <div className="space-y-2 text-sm">
-                <Link href="/"><a className="hover:text-accent transition-colors">Home</a></Link>
-                <Link href="/about"><a className="hover:text-accent transition-colors">About</a></Link>
-                <Link href="/products"><a className="hover:text-accent transition-colors">Products</a></Link>
-                <Link href="/contact"><a className="hover:text-accent transition-colors">Contact</a></Link>
-              </div>
-            </div>
-            <div className="text-4xl">🇺🇸</div>
-          </div>
-          <div className="border-t border-secondary-foreground/20 pt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-secondary-foreground/60">
-              <p>© 2025 Poseidon Defense Industries LLC. All Rights Reserved.</p>
-              <p>Sea Forge™ Technology - Patent Pending</p>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+      </section>
+    </Layout>
   );
 }
