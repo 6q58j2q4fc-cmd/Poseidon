@@ -1,7 +1,7 @@
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle, Shield, Cpu, Anchor } from "lucide-react";
+import { ArrowRight, CheckCircle, Shield, Cpu, Anchor, Download, FileText } from "lucide-react";
 
 export default function Products() {
   return (
@@ -56,14 +56,22 @@ export default function Products() {
                 ))}
               </div>
 
-              <Link href="/contact">
-                <a>
-                  <Button className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-8">
-                    Request Information
-                    <ArrowRight className="ml-2 w-4 h-4" />
+              <div className="flex flex-wrap gap-4">
+                <Link href="/contact">
+                  <a>
+                    <Button className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-8">
+                      Request Information
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </a>
+                </Link>
+                <a href="/documents/Poseidon_Defense_Industries_Capability_Statement.pdf" download>
+                  <Button variant="outline" className="border-[#0d1e36] text-[#0d1e36] hover:bg-[#0d1e36] hover:text-white font-semibold uppercase tracking-wider text-sm px-8">
+                    <Download className="mr-2 w-4 h-4" />
+                    Capability Statement
                   </Button>
                 </a>
-              </Link>
+              </div>
             </div>
 
             <div className="relative">
@@ -176,6 +184,33 @@ export default function Products() {
                 <li>• Space systems</li>
                 <li>• Unmanned platforms</li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Government Contracting Section */}
+      <section className="py-20 bg-white">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-[#f8f9fa] p-10 border-l-4 border-[#c9a227]">
+              <div className="flex items-start gap-6">
+                <div className="w-16 h-16 bg-[#0d1e36] rounded flex items-center justify-center flex-shrink-0">
+                  <FileText className="w-8 h-8 text-[#c9a227]" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-display text-2xl font-bold text-[#0a1628] mb-3">Government Contracting Officers</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    Download our official capability statement for procurement documentation and contract evaluation purposes.
+                  </p>
+                  <a href="/documents/Poseidon_Defense_Industries_Capability_Statement.pdf" download>
+                    <Button className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-8">
+                      <Download className="mr-2 w-4 h-4" />
+                      Download Capability Statement (PDF)
+                    </Button>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

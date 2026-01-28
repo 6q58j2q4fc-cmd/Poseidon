@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Download, FileText } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -208,6 +208,31 @@ export default function Contact() {
                     By submitting this form, you agree to our Privacy Policy and Terms of Service.
                   </p>
                 </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Capability Statement Download */}
+      <section className="py-16 bg-[#0d1e36]">
+        <div className="container">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white/5 border border-white/10 p-10 flex flex-col md:flex-row items-center gap-8">
+              <div className="w-20 h-20 bg-[#c9a227] rounded flex items-center justify-center flex-shrink-0">
+                <FileText className="w-10 h-10 text-[#0a1628]" />
+              </div>
+              <div className="flex-1 text-center md:text-left">
+                <h3 className="font-display text-2xl font-bold text-white mb-3">Capability Statement</h3>
+                <p className="text-white/70 mb-6">
+                  Download our official capability statement for procurement documentation and contract evaluation purposes.
+                </p>
+                <a href="/documents/Poseidon_Defense_Industries_Capability_Statement.pdf" download>
+                  <Button className="bg-[#c9a227] hover:bg-[#b8922a] text-[#0a1628] font-semibold uppercase tracking-wider text-sm px-8">
+                    <Download className="mr-2 w-4 h-4" />
+                    Download PDF
+                  </Button>
+                </a>
               </div>
             </div>
           </div>
